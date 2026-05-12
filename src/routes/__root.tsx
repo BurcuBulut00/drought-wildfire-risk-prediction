@@ -74,14 +74,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "ÇevreRisk Karar Destek Platformu" },
+      {
+        name: "description",
+        content:
+          "Türkiye için kuraklık ve yangın riski entegre karar destek platformu. Akademik tez sürümü.",
+      },
+      { name: "author", content: "ÇevreRisk" },
+      { property: "og:title", content: "ÇevreRisk Karar Destek Platformu" },
+      {
+        property: "og:description",
+        content: "Kuraklık ve yangın riski için entegre karar destek arayüzü.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -98,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="tr" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -115,7 +121,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <ThemeProvider>
+        <Layout />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
