@@ -9,8 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YanginRouteImport } from './routes/yangin'
+import { Route as SenaryoRouteImport } from './routes/senaryo'
+import { Route as KuraklikRouteImport } from './routes/kuraklik'
+import { Route as HaritaRouteImport } from './routes/harita'
+import { Route as GecmisRouteImport } from './routes/gecmis'
+import { Route as EntegreRouteImport } from './routes/entegre'
+import { Route as DisaAktarRouteImport } from './routes/disa-aktar'
+import { Route as AciklanabilirlikRouteImport } from './routes/aciklanabilirlik'
 import { Route as IndexRouteImport } from './routes/index'
 
+const YanginRoute = YanginRouteImport.update({
+  id: '/yangin',
+  path: '/yangin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SenaryoRoute = SenaryoRouteImport.update({
+  id: '/senaryo',
+  path: '/senaryo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KuraklikRoute = KuraklikRouteImport.update({
+  id: '/kuraklik',
+  path: '/kuraklik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HaritaRoute = HaritaRouteImport.update({
+  id: '/harita',
+  path: '/harita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GecmisRoute = GecmisRouteImport.update({
+  id: '/gecmis',
+  path: '/gecmis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntegreRoute = EntegreRouteImport.update({
+  id: '/entegre',
+  path: '/entegre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisaAktarRoute = DisaAktarRouteImport.update({
+  id: '/disa-aktar',
+  path: '/disa-aktar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AciklanabilirlikRoute = AciklanabilirlikRouteImport.update({
+  id: '/aciklanabilirlik',
+  path: '/aciklanabilirlik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +67,144 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aciklanabilirlik': typeof AciklanabilirlikRoute
+  '/disa-aktar': typeof DisaAktarRoute
+  '/entegre': typeof EntegreRoute
+  '/gecmis': typeof GecmisRoute
+  '/harita': typeof HaritaRoute
+  '/kuraklik': typeof KuraklikRoute
+  '/senaryo': typeof SenaryoRoute
+  '/yangin': typeof YanginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aciklanabilirlik': typeof AciklanabilirlikRoute
+  '/disa-aktar': typeof DisaAktarRoute
+  '/entegre': typeof EntegreRoute
+  '/gecmis': typeof GecmisRoute
+  '/harita': typeof HaritaRoute
+  '/kuraklik': typeof KuraklikRoute
+  '/senaryo': typeof SenaryoRoute
+  '/yangin': typeof YanginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aciklanabilirlik': typeof AciklanabilirlikRoute
+  '/disa-aktar': typeof DisaAktarRoute
+  '/entegre': typeof EntegreRoute
+  '/gecmis': typeof GecmisRoute
+  '/harita': typeof HaritaRoute
+  '/kuraklik': typeof KuraklikRoute
+  '/senaryo': typeof SenaryoRoute
+  '/yangin': typeof YanginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/aciklanabilirlik'
+    | '/disa-aktar'
+    | '/entegre'
+    | '/gecmis'
+    | '/harita'
+    | '/kuraklik'
+    | '/senaryo'
+    | '/yangin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/aciklanabilirlik'
+    | '/disa-aktar'
+    | '/entegre'
+    | '/gecmis'
+    | '/harita'
+    | '/kuraklik'
+    | '/senaryo'
+    | '/yangin'
+  id:
+    | '__root__'
+    | '/'
+    | '/aciklanabilirlik'
+    | '/disa-aktar'
+    | '/entegre'
+    | '/gecmis'
+    | '/harita'
+    | '/kuraklik'
+    | '/senaryo'
+    | '/yangin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AciklanabilirlikRoute: typeof AciklanabilirlikRoute
+  DisaAktarRoute: typeof DisaAktarRoute
+  EntegreRoute: typeof EntegreRoute
+  GecmisRoute: typeof GecmisRoute
+  HaritaRoute: typeof HaritaRoute
+  KuraklikRoute: typeof KuraklikRoute
+  SenaryoRoute: typeof SenaryoRoute
+  YanginRoute: typeof YanginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/yangin': {
+      id: '/yangin'
+      path: '/yangin'
+      fullPath: '/yangin'
+      preLoaderRoute: typeof YanginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/senaryo': {
+      id: '/senaryo'
+      path: '/senaryo'
+      fullPath: '/senaryo'
+      preLoaderRoute: typeof SenaryoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kuraklik': {
+      id: '/kuraklik'
+      path: '/kuraklik'
+      fullPath: '/kuraklik'
+      preLoaderRoute: typeof KuraklikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/harita': {
+      id: '/harita'
+      path: '/harita'
+      fullPath: '/harita'
+      preLoaderRoute: typeof HaritaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gecmis': {
+      id: '/gecmis'
+      path: '/gecmis'
+      fullPath: '/gecmis'
+      preLoaderRoute: typeof GecmisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entegre': {
+      id: '/entegre'
+      path: '/entegre'
+      fullPath: '/entegre'
+      preLoaderRoute: typeof EntegreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disa-aktar': {
+      id: '/disa-aktar'
+      path: '/disa-aktar'
+      fullPath: '/disa-aktar'
+      preLoaderRoute: typeof DisaAktarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aciklanabilirlik': {
+      id: '/aciklanabilirlik'
+      path: '/aciklanabilirlik'
+      fullPath: '/aciklanabilirlik'
+      preLoaderRoute: typeof AciklanabilirlikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +217,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AciklanabilirlikRoute: AciklanabilirlikRoute,
+  DisaAktarRoute: DisaAktarRoute,
+  EntegreRoute: EntegreRoute,
+  GecmisRoute: GecmisRoute,
+  HaritaRoute: HaritaRoute,
+  KuraklikRoute: KuraklikRoute,
+  SenaryoRoute: SenaryoRoute,
+  YanginRoute: YanginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
