@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YanginRouteImport } from './routes/yangin'
 import { Route as KuraklikRouteImport } from './routes/kuraklik'
+import { Route as EntegreRouteImport } from './routes/entegre'
 import { Route as IndexRouteImport } from './routes/index'
 
 const YanginRoute = YanginRouteImport.update({
@@ -23,6 +24,11 @@ const KuraklikRoute = KuraklikRouteImport.update({
   path: '/kuraklik',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EntegreRoute = EntegreRouteImport.update({
+  id: '/entegre',
+  path: '/entegre',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,30 +37,34 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/entegre': typeof EntegreRoute
   '/kuraklik': typeof KuraklikRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/entegre': typeof EntegreRoute
   '/kuraklik': typeof KuraklikRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/entegre': typeof EntegreRoute
   '/kuraklik': typeof KuraklikRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kuraklik' | '/yangin'
+  fullPaths: '/' | '/entegre' | '/kuraklik' | '/yangin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kuraklik' | '/yangin'
-  id: '__root__' | '/' | '/kuraklik' | '/yangin'
+  to: '/' | '/entegre' | '/kuraklik' | '/yangin'
+  id: '__root__' | '/' | '/entegre' | '/kuraklik' | '/yangin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EntegreRoute: typeof EntegreRoute
   KuraklikRoute: typeof KuraklikRoute
   YanginRoute: typeof YanginRoute
 }
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KuraklikRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/entegre': {
+      id: '/entegre'
+      path: '/entegre'
+      fullPath: '/entegre'
+      preLoaderRoute: typeof EntegreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EntegreRoute: EntegreRoute,
   KuraklikRoute: KuraklikRoute,
   YanginRoute: YanginRoute,
 }
