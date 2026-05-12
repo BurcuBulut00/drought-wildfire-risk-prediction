@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YanginRouteImport } from './routes/yangin'
 import { Route as KuraklikRouteImport } from './routes/kuraklik'
 import { Route as IndexRouteImport } from './routes/index'
 
+const YanginRoute = YanginRouteImport.update({
+  id: '/yangin',
+  path: '/yangin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KuraklikRoute = KuraklikRouteImport.update({
   id: '/kuraklik',
   path: '/kuraklik',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/kuraklik': typeof KuraklikRoute
+  '/yangin': typeof YanginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/kuraklik': typeof KuraklikRoute
+  '/yangin': typeof YanginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/kuraklik': typeof KuraklikRoute
+  '/yangin': typeof YanginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kuraklik'
+  fullPaths: '/' | '/kuraklik' | '/yangin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kuraklik'
-  id: '__root__' | '/' | '/kuraklik'
+  to: '/' | '/kuraklik' | '/yangin'
+  id: '__root__' | '/' | '/kuraklik' | '/yangin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   KuraklikRoute: typeof KuraklikRoute
+  YanginRoute: typeof YanginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/yangin': {
+      id: '/yangin'
+      path: '/yangin'
+      fullPath: '/yangin'
+      preLoaderRoute: typeof YanginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kuraklik': {
       id: '/kuraklik'
       path: '/kuraklik'
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   KuraklikRoute: KuraklikRoute,
+  YanginRoute: YanginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
