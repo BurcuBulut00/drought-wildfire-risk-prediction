@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YanginRouteImport } from './routes/yangin'
+import { Route as SenaryoRouteImport } from './routes/senaryo'
 import { Route as KuraklikRouteImport } from './routes/kuraklik'
 import { Route as HaritaRouteImport } from './routes/harita'
 import { Route as GecmisRouteImport } from './routes/gecmis'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const YanginRoute = YanginRouteImport.update({
   id: '/yangin',
   path: '/yangin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SenaryoRoute = SenaryoRouteImport.update({
+  id: '/senaryo',
+  path: '/senaryo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KuraklikRoute = KuraklikRouteImport.update({
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
   '/kuraklik': typeof KuraklikRoute
+  '/senaryo': typeof SenaryoRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
   '/kuraklik': typeof KuraklikRoute
+  '/senaryo': typeof SenaryoRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
   '/kuraklik': typeof KuraklikRoute
+  '/senaryo': typeof SenaryoRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/gecmis'
     | '/harita'
     | '/kuraklik'
+    | '/senaryo'
     | '/yangin'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/gecmis'
     | '/harita'
     | '/kuraklik'
+    | '/senaryo'
     | '/yangin'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/gecmis'
     | '/harita'
     | '/kuraklik'
+    | '/senaryo'
     | '/yangin'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   GecmisRoute: typeof GecmisRoute
   HaritaRoute: typeof HaritaRoute
   KuraklikRoute: typeof KuraklikRoute
+  SenaryoRoute: typeof SenaryoRoute
   YanginRoute: typeof YanginRoute
 }
 
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/yangin'
       fullPath: '/yangin'
       preLoaderRoute: typeof YanginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/senaryo': {
+      id: '/senaryo'
+      path: '/senaryo'
+      fullPath: '/senaryo'
+      preLoaderRoute: typeof SenaryoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kuraklik': {
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   GecmisRoute: GecmisRoute,
   HaritaRoute: HaritaRoute,
   KuraklikRoute: KuraklikRoute,
+  SenaryoRoute: SenaryoRoute,
   YanginRoute: YanginRoute,
 }
 export const routeTree = rootRouteImport
