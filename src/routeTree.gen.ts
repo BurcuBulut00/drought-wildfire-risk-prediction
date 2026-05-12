@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as YanginRouteImport } from './routes/yangin'
 import { Route as KuraklikRouteImport } from './routes/kuraklik'
+import { Route as HaritaRouteImport } from './routes/harita'
 import { Route as EntegreRouteImport } from './routes/entegre'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -22,6 +23,11 @@ const YanginRoute = YanginRouteImport.update({
 const KuraklikRoute = KuraklikRouteImport.update({
   id: '/kuraklik',
   path: '/kuraklik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HaritaRoute = HaritaRouteImport.update({
+  id: '/harita',
+  path: '/harita',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntegreRoute = EntegreRouteImport.update({
@@ -38,12 +44,14 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/entegre': typeof EntegreRoute
+  '/harita': typeof HaritaRoute
   '/kuraklik': typeof KuraklikRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/entegre': typeof EntegreRoute
+  '/harita': typeof HaritaRoute
   '/kuraklik': typeof KuraklikRoute
   '/yangin': typeof YanginRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/entegre': typeof EntegreRoute
+  '/harita': typeof HaritaRoute
   '/kuraklik': typeof KuraklikRoute
   '/yangin': typeof YanginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/entegre' | '/kuraklik' | '/yangin'
+  fullPaths: '/' | '/entegre' | '/harita' | '/kuraklik' | '/yangin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/entegre' | '/kuraklik' | '/yangin'
-  id: '__root__' | '/' | '/entegre' | '/kuraklik' | '/yangin'
+  to: '/' | '/entegre' | '/harita' | '/kuraklik' | '/yangin'
+  id: '__root__' | '/' | '/entegre' | '/harita' | '/kuraklik' | '/yangin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EntegreRoute: typeof EntegreRoute
+  HaritaRoute: typeof HaritaRoute
   KuraklikRoute: typeof KuraklikRoute
   YanginRoute: typeof YanginRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/kuraklik'
       fullPath: '/kuraklik'
       preLoaderRoute: typeof KuraklikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/harita': {
+      id: '/harita'
+      path: '/harita'
+      fullPath: '/harita'
+      preLoaderRoute: typeof HaritaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entegre': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EntegreRoute: EntegreRoute,
+  HaritaRoute: HaritaRoute,
   KuraklikRoute: KuraklikRoute,
   YanginRoute: YanginRoute,
 }
