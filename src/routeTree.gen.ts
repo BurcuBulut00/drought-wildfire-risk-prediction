@@ -15,6 +15,7 @@ import { Route as KuraklikRouteImport } from './routes/kuraklik'
 import { Route as HaritaRouteImport } from './routes/harita'
 import { Route as GecmisRouteImport } from './routes/gecmis'
 import { Route as EntegreRouteImport } from './routes/entegre'
+import { Route as DisaAktarRouteImport } from './routes/disa-aktar'
 import { Route as AciklanabilirlikRouteImport } from './routes/aciklanabilirlik'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -48,6 +49,11 @@ const EntegreRoute = EntegreRouteImport.update({
   path: '/entegre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DisaAktarRoute = DisaAktarRouteImport.update({
+  id: '/disa-aktar',
+  path: '/disa-aktar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AciklanabilirlikRoute = AciklanabilirlikRouteImport.update({
   id: '/aciklanabilirlik',
   path: '/aciklanabilirlik',
@@ -62,6 +68,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aciklanabilirlik': typeof AciklanabilirlikRoute
+  '/disa-aktar': typeof DisaAktarRoute
   '/entegre': typeof EntegreRoute
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aciklanabilirlik': typeof AciklanabilirlikRoute
+  '/disa-aktar': typeof DisaAktarRoute
   '/entegre': typeof EntegreRoute
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aciklanabilirlik': typeof AciklanabilirlikRoute
+  '/disa-aktar': typeof DisaAktarRoute
   '/entegre': typeof EntegreRoute
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aciklanabilirlik'
+    | '/disa-aktar'
     | '/entegre'
     | '/gecmis'
     | '/harita'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aciklanabilirlik'
+    | '/disa-aktar'
     | '/entegre'
     | '/gecmis'
     | '/harita'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aciklanabilirlik'
+    | '/disa-aktar'
     | '/entegre'
     | '/gecmis'
     | '/harita'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AciklanabilirlikRoute: typeof AciklanabilirlikRoute
+  DisaAktarRoute: typeof DisaAktarRoute
   EntegreRoute: typeof EntegreRoute
   GecmisRoute: typeof GecmisRoute
   HaritaRoute: typeof HaritaRoute
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntegreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/disa-aktar': {
+      id: '/disa-aktar'
+      path: '/disa-aktar'
+      fullPath: '/disa-aktar'
+      preLoaderRoute: typeof DisaAktarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aciklanabilirlik': {
       id: '/aciklanabilirlik'
       path: '/aciklanabilirlik'
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AciklanabilirlikRoute: AciklanabilirlikRoute,
+  DisaAktarRoute: DisaAktarRoute,
   EntegreRoute: EntegreRoute,
   GecmisRoute: GecmisRoute,
   HaritaRoute: HaritaRoute,
