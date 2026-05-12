@@ -14,6 +14,7 @@ import { Route as KuraklikRouteImport } from './routes/kuraklik'
 import { Route as HaritaRouteImport } from './routes/harita'
 import { Route as GecmisRouteImport } from './routes/gecmis'
 import { Route as EntegreRouteImport } from './routes/entegre'
+import { Route as AciklanabilirlikRouteImport } from './routes/aciklanabilirlik'
 import { Route as IndexRouteImport } from './routes/index'
 
 const YanginRoute = YanginRouteImport.update({
@@ -41,6 +42,11 @@ const EntegreRoute = EntegreRouteImport.update({
   path: '/entegre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AciklanabilirlikRoute = AciklanabilirlikRouteImport.update({
+  id: '/aciklanabilirlik',
+  path: '/aciklanabilirlik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -49,6 +55,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aciklanabilirlik': typeof AciklanabilirlikRoute
   '/entegre': typeof EntegreRoute
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aciklanabilirlik': typeof AciklanabilirlikRoute
   '/entegre': typeof EntegreRoute
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aciklanabilirlik': typeof AciklanabilirlikRoute
   '/entegre': typeof EntegreRoute
   '/gecmis': typeof GecmisRoute
   '/harita': typeof HaritaRoute
@@ -74,12 +83,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/entegre' | '/gecmis' | '/harita' | '/kuraklik' | '/yangin'
+  fullPaths:
+    | '/'
+    | '/aciklanabilirlik'
+    | '/entegre'
+    | '/gecmis'
+    | '/harita'
+    | '/kuraklik'
+    | '/yangin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/entegre' | '/gecmis' | '/harita' | '/kuraklik' | '/yangin'
+  to:
+    | '/'
+    | '/aciklanabilirlik'
+    | '/entegre'
+    | '/gecmis'
+    | '/harita'
+    | '/kuraklik'
+    | '/yangin'
   id:
     | '__root__'
     | '/'
+    | '/aciklanabilirlik'
     | '/entegre'
     | '/gecmis'
     | '/harita'
@@ -89,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AciklanabilirlikRoute: typeof AciklanabilirlikRoute
   EntegreRoute: typeof EntegreRoute
   GecmisRoute: typeof GecmisRoute
   HaritaRoute: typeof HaritaRoute
@@ -133,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntegreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aciklanabilirlik': {
+      id: '/aciklanabilirlik'
+      path: '/aciklanabilirlik'
+      fullPath: '/aciklanabilirlik'
+      preLoaderRoute: typeof AciklanabilirlikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -145,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AciklanabilirlikRoute: AciklanabilirlikRoute,
   EntegreRoute: EntegreRoute,
   GecmisRoute: GecmisRoute,
   HaritaRoute: HaritaRoute,
