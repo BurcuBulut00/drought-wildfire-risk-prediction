@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { Layout } from "@/components/layout/Layout";
 
 function NotFoundComponent() {
   return (
