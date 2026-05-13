@@ -32,7 +32,7 @@ import { ILLER, AYLAR, mockFirePrediction, RISK_LABELS } from "@/lib/mockData";
 
 export const Route = createFileRoute("/yangin")({
   head: () => ({
-    meta: [{ title: "Yangın Riski — ÇevreRisk" }],
+    meta: [{ title: "Yangın Riski — Entegre Risk" }],
   }),
   component: YanginRiski,
 });

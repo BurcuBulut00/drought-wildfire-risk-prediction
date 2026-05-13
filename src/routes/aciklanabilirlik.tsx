@@ -12,7 +12,7 @@ import { FeatureImportancePanel } from "@/components/risk/FeatureImportancePanel
 import { mockFeatureImportance } from "@/lib/mockData";
 
 export const Route = createFileRoute("/aciklanabilirlik")({
-  head: () => ({ meta: [{ title: "Açıklanabilirlik — ÇevreRisk" }] }),
+  head: () => ({ meta: [{ title: "Açıklanabilirlik — Entegre Risk" }] }),
   component: Aciklanabilirlik,
 });
 

@@ -8,7 +8,7 @@ import { RISK_LABELS, type RiskLevel } from "@/lib/mockData";
 import { RISK_COLORS } from "@/lib/riskColors";
 
 export const Route = createFileRoute("/harita")({
-  head: () => ({ meta: [{ title: "Harita — ÇevreRisk" }] }),
+  head: () => ({ meta: [{ title: "Harita — Entegre Risk" }] }),
   component: Harita,
 });
 

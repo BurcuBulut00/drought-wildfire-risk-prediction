@@ -73,14 +73,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ÇevreRisk Karar Destek Platformu" },
+      { title: "Entegre Risk Karar Destek Platformu" },
       {
         name: "description",
         content:
           "Türkiye için kuraklık ve yangın riski entegre karar destek platformu. Akademik tez sürümü.",
       },
-      { name: "author", content: "ÇevreRisk" },
-      { property: "og:title", content: "ÇevreRisk Karar Destek Platformu" },
+      { name: "author", content: "Entegre Risk" },
+      { property: "og:title", content: "Entegre Risk Karar Destek Platformu" },
       {
         property: "og:description",
         content: "Kuraklık ve yangın riski için entegre karar destek arayüzü.",

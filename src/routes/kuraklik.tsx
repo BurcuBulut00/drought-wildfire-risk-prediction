@@ -34,7 +34,7 @@ import {
 
 export const Route = createFileRoute("/kuraklik")({
   head: () => ({
-    meta: [{ title: "Kuraklık Riski — ÇevreRisk" }],
+    meta: [{ title: "Kuraklık Riski — Entegre Risk" }],
   }),
   component: KuraklikRiski,
 });

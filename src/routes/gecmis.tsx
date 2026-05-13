@@ -25,7 +25,7 @@ import {
 } from "recharts";
 
 export const Route = createFileRoute("/gecmis")({
-  head: () => ({ meta: [{ title: "Geçmiş Analizi — ÇevreRisk" }] }),
+  head: () => ({ meta: [{ title: "Geçmiş Analizi — Entegre Risk" }] }),
   component: Gecmis,
 });
 

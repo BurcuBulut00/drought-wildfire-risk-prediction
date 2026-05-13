@@ -14,7 +14,7 @@ import { MapPlaceholder } from "@/components/risk/MapPlaceholder";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ana Sayfa — ÇevreRisk Karar Destek Platformu" },
+      { title: "Ana Sayfa — Entegre Risk Karar Destek Platformu" },
       {
         name: "description",
         content:
