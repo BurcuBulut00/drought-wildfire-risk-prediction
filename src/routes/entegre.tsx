@@ -26,7 +26,7 @@ import {
 
 export const Route = createFileRoute("/entegre")({
   head: () => ({
-    meta: [{ title: "Entegre Risk — ÇevreRisk" }],
+    meta: [{ title: "Entegre Risk — Entegre Risk" }],
   }),
   component: EntegreRisk,
 });

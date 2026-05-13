@@ -59,7 +59,7 @@ export function TopBar() {
             ÇR
           </div>
           <span className="font-semibold tracking-tight text-sm sm:text-base truncate">
-            ÇevreRisk Karar Destek Platformu
+            Entegre Risk Karar Destek Platformu
           </span>
         </Link>
 

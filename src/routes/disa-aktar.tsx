@@ -20,7 +20,7 @@ import {
 import { Copy, Check } from "lucide-react";
 
 export const Route = createFileRoute("/disa-aktar")({
-  head: () => ({ meta: [{ title: "Veri Dışa Aktarma — ÇevreRisk" }] }),
+  head: () => ({ meta: [{ title: "Veri Dışa Aktarma — Entegre Risk" }] }),
   component: DisaAktar,
 });
 
