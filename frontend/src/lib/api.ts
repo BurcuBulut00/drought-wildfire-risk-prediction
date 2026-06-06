@@ -1,6 +1,5 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") ||
-  "http://localhost:8000";
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "http://localhost:8000";
 
 type HttpMethod = "GET" | "POST";
 
@@ -114,7 +113,10 @@ export interface ReportGenerateRequest {
 }
 
 export interface ReportGenerateResponse {
-  report: string;
+  report?: string;
+  report_text?: string;
+  summary?: string;
+  [key: string]: unknown;
 }
 
 export function getHealth(): Promise<HealthResponse> {
@@ -137,23 +139,15 @@ export function getMonths(): Promise<MonthsResponse> {
 export function predictCombined(
   payload: CombinedPredictionRequest,
 ): Promise<CombinedPredictionResponse> {
-  return apiRequest<CombinedPredictionResponse, CombinedPredictionRequest>(
-    "/predict/combined",
-    {
-      method: "POST",
-      body: payload,
-    },
-  );
+  return apiRequest<CombinedPredictionResponse, CombinedPredictionRequest>("/predict/combined", {
+    method: "POST",
+    body: payload,
+  });
 }
 
-export function generateReport(
-  payload: ReportGenerateRequest,
-): Promise<ReportGenerateResponse> {
-  return apiRequest<ReportGenerateResponse, ReportGenerateRequest>(
-    "/report/generate",
-    {
-      method: "POST",
-      body: payload,
-    },
-  );
+export function generateReport(payload: ReportGenerateRequest): Promise<ReportGenerateResponse> {
+  return apiRequest<ReportGenerateResponse, ReportGenerateRequest>("/report/generate", {
+    method: "POST",
+    body: payload,
+  });
 }
