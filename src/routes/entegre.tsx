@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import * as React from "react";
 import {
   Card,
   CardContent,
@@ -15,6 +16,10 @@ import {
   mockFirePrediction,
 } from "@/lib/mockData";
 import {
+  predictCombined,
+  type CombinedPredictionResponse,
+} from "@/lib/api";
+import {
   Radar,
   RadarChart,
   PolarGrid,
@@ -23,6 +28,35 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+
+const TURKISH_MONTH_NUMBERS: Record<string, number> = {
+  Ocak: 1,
+  Şubat: 2,
+  Mart: 3,
+  Nisan: 4,
+  Mayıs: 5,
+  Haziran: 6,
+  Temmuz: 7,
+  Ağustos: 8,
+  Eylül: 9,
+  Ekim: 10,
+  Kasım: 11,
+  Aralık: 12,
+};
+
+function getMonthNumber(monthName: string): number {
+  const monthNumber = TURKISH_MONTH_NUMBERS[monthName];
+
+  if (!monthNumber) {
+    throw new Error(`Geçersiz ay seçimi: ${monthName}`);
+  }
+
+  return monthNumber;
+}
+
+function formatPercentage(value: number): string {
+  return `${(value * 100).toFixed(1)}%`;
+}
 
 export const Route = createFileRoute("/entegre")({
   head: () => ({
@@ -33,13 +67,43 @@ export const Route = createFileRoute("/entegre")({
 
 function EntegreRisk() {
   const { il, ay, havza, yil } = useRegion();
+  const [combinedPrediction, setCombinedPrediction] =
+    React.useState<CombinedPredictionResponse | null>(null);
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
   const drought = mockDroughtPrediction(havza, yil);
   const fire = mockFirePrediction(il, ay, "Fire_Occurrence_1_0");
+  const droughtProbability =
+    combinedPrediction?.drought.risk_score ?? drought.probability;
+  const fireProbability =
+    combinedPrediction?.wildfire.fire_occurrence_probability ?? fire.probability;
 
   let senaryo = "Düşük Etkileşim";
-  if (drought.probability > 0.6 && fire.probability > 0.6)
+  if (droughtProbability > 0.6 && fireProbability > 0.6)
     senaryo = "Kritik Hidro-İklimsel Stres";
-  else if (fire.probability > 0.6) senaryo = "Meteorolojik Tetikli Risk";
+  else if (fireProbability > 0.6) senaryo = "Meteorolojik Tetikli Risk";
+
+  async function runCombinedPrediction() {
+    setErrorMessage(null);
+    setIsLoading(true);
+
+    try {
+      const response = await predictCombined({
+        province: il,
+        basin: havza,
+        year: Number(yil),
+        month: getMonthNumber(ay),
+      });
+
+      setCombinedPrediction(response);
+    } catch (error) {
+      const detail =
+        error instanceof Error ? error.message : "Bilinmeyen bir hata oluştu.";
+      setErrorMessage(`Risk değerlendirmesi alınamadı. ${detail}`);
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   const radarData = [
     { eksen: "Sıcaklık", kuraklik: 78, yangin: 88 },
@@ -66,12 +130,12 @@ function EntegreRisk() {
         </CardHeader>
         <CardContent className="grid gap-6 md:grid-cols-2">
           <ProbabilityGauge
-            value={drought.probability}
+            value={droughtProbability}
             label="Kuraklık Olasılığı"
             caption="havza · yıllık"
           />
           <ProbabilityGauge
-            value={fire.probability}
+            value={fireProbability}
             label="Yangın Olasılığı"
             caption="il · aylık"
           />
@@ -94,6 +158,61 @@ function EntegreRisk() {
           </div>
         </CardContent>
       </Card>
+
+      {combinedPrediction && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Backend Model Sonuçları</CardTitle>
+            <CardDescription>
+              {combinedPrediction.input.province} · {combinedPrediction.input.basin} ·{" "}
+              {combinedPrediction.input.month}/{combinedPrediction.input.year}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <p className="text-xs text-muted-foreground">Kuraklık Risk Seviyesi</p>
+                <p className="font-semibold">{combinedPrediction.drought.risk_label}</p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Yangın Risk Seviyesi</p>
+                <p className="font-semibold">{combinedPrediction.wildfire.risk_level}</p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Büyük Yangın Olasılığı</p>
+                <p className="font-semibold tabular-nums">
+                  {formatPercentage(
+                    combinedPrediction.wildfire.large_fire_probability,
+                  )}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Yanmış Alan Rejimi</p>
+                <p className="font-semibold">
+                  {combinedPrediction.wildfire.burned_area_regime}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-sm font-semibold mb-2">Ana Risk Faktörleri</h3>
+                <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                  {combinedPrediction.main_factors.map((factor) => (
+                    <li key={factor}>{factor}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold mb-2">Model Özeti</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {combinedPrediction.summary}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>
@@ -127,10 +246,23 @@ function EntegreRisk() {
       </Card>
 
       <div className="flex flex-wrap gap-2">
-        <Button>Birleşik Risk Değerlendirmesi</Button>
+        <Button onClick={runCombinedPrediction} disabled={isLoading}>
+          {isLoading
+            ? "Risk değerlendirmesi hesaplanıyor..."
+            : "Birleşik Risk Değerlendirmesi"}
+        </Button>
         <Button variant="secondary">Kuraklık vs Yangın Sürücülerini Karşılaştır</Button>
         <Button variant="secondary">Etkileşim Görünümü</Button>
       </div>
+
+      {errorMessage && (
+        <p
+          role="alert"
+          className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 }
