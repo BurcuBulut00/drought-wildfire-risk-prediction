@@ -1,0 +1,4 @@
+province,basin,year,month,temperature_c,relative_humidity,wind_speed_kmh,precipitation_mm
+Muğla,Büyük Menderes,2024,7,33.1,24,18.5,4.2
+Antalya,Batı Akdeniz,2024,8,35.7,21,22.3,2.8
+
