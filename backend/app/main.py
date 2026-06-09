@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.drought_result_router import router as drought_result_router
 from app.api.forest_fire_prediction_router import (
     router as forest_fire_prediction_router,
 )
@@ -27,6 +28,7 @@ app.add_middleware(
 
 app.include_router(health_router)
 app.include_router(location_router)
+app.include_router(drought_result_router)
 app.include_router(forest_fire_prediction_router)
 app.include_router(metadata_router)
 app.include_router(prediction_router)

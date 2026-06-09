@@ -1,0 +1,632 @@
+﻿
+============================================================
+TEST: Health Check
+============================================================
+Status: 200 (expected 200)
+[OK] Status code OK
+
+Response:
+{
+  "status": "ok",
+  "service": "Environmental Risk Decision Support API"
+}
+
+============================================================
+TEST: Drought Result (Antalya 2026)
+============================================================
+Status: 200 (expected 200)
+[OK] Status code OK
+
+Response:
+{
+  "il": "Antalya",
+  "year": 2026,
+  "drought_risk_score": 31.84,
+  "risk_category": "Orta Risk",
+  "kuraklik_olasilik_skoru": 0.3184,
+  "source_table": "drought_risk_results",
+  "model_executed": false,
+  "prediction_persisted": false
+}
+
+Drought result details:
+  drought_risk_score: 31.84
+  risk_category: Orta Risk
+  model_executed: False
+  prediction_persisted: False
+
+============================================================
+TEST: Wildfire Next-3-Months (Antalya 2026/6 Real)
+============================================================
+Status: 200 (expected 200)
+[OK] Status code OK
+
+Response:
+{
+  "il": "Antalya",
+  "start_year": 2026,
+  "start_month": 6,
+  "target_months": [
+    {
+      "year": 2026,
+      "month": 6
+    },
+    {
+      "year": 2026,
+      "month": 7
+    },
+    {
+      "year": 2026,
+      "month": 8
+    }
+  ],
+  "results": [
+    {
+      "il": "Antalya",
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 31.84,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.3184,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.55359817880262,
+      "wildfire_prediction_1_0": 1,
+      "wildfire_risk_score": 55.36,
+      "risk_category": "Y\u00fcksek Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Antalya",
+      "year": 2026,
+      "month": 7,
+      "drought_risk_score": 31.84,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.3184,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.8459151945793277,
+      "wildfire_prediction_1_0": 1,
+      "wildfire_risk_score": 84.59,
+      "risk_category": "Kritik Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Antalya",
+      "year": 2026,
+      "month": 8,
+      "drought_risk_score": 31.84,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.3184,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.7986960493077128,
+      "wildfire_prediction_1_0": 1,
+      "wildfire_risk_score": 79.87,
+      "risk_category": "Kritik Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    }
+  ],
+  "model_mode": "real",
+  "is_real_model_output": true,
+  "prediction_persisted": false,
+  "warning": "Real wildfire model output. Prediction is not persisted."
+}
+
+Wildfire result details:
+  First month probability: 0.55359817880262
+  First month risk score: 55.36
+  Feature count: 48
+  Is real model: True
+  Prediction persisted: False
+  [OK] Probability matches expected (~0.554)
+
+============================================================
+TEST: Wildfire Map (2026/6 Real)
+============================================================
+Status: 200 (expected 200)
+[OK] Status code OK
+
+Response:
+{
+  "year": 2026,
+  "month": 6,
+  "point_count": 12,
+  "skipped_count": 1,
+  "points": [
+    {
+      "il": "Adana",
+      "latitude": 37.0017,
+      "longitude": 35.3289,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 29.7,
+      "drought_risk_category": "D\u00fc\u015f\u00fck Risk",
+      "kuraklik_olasilik_skoru": 0.297,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.34369548320133575,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 34.37,
+      "risk_category": "Orta Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Antalya",
+      "latitude": 36.8841,
+      "longitude": 30.7056,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 31.84,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.3184,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.55359817880262,
+      "wildfire_prediction_1_0": 1,
+      "wildfire_risk_score": 55.36,
+      "risk_category": "Y\u00fcksek Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Aydin",
+      "latitude": 37.8444,
+      "longitude": 27.8458,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 64.36,
+      "drought_risk_category": "Y\u00fcksek Risk",
+      "kuraklik_olasilik_skoru": 0.6436,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.08543451455527405,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 8.54,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Burdur",
+      "latitude": 37.7203,
+      "longitude": 30.2908,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 11.34,
+      "drought_risk_category": "D\u00fc\u015f\u00fck Risk",
+      "kuraklik_olasilik_skoru": 0.1134,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.033489473249461825,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 3.35,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Denizli",
+      "latitude": 37.7731,
+      "longitude": 29.0873,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 31.0,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.31,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.18164011611915434,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 18.16,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Hatay",
+      "latitude": 36.4018,
+      "longitude": 36.3498,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 41.51,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.4151,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.23008738029764034,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 23.01,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Isparta",
+      "latitude": 37.7648,
+      "longitude": 30.5566,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 19.01,
+      "drought_risk_category": "D\u00fc\u015f\u00fck Risk",
+      "kuraklik_olasilik_skoru": 0.1901,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.19204962738745884,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 19.2,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Izmir",
+      "latitude": 38.4237,
+      "longitude": 27.1428,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 45.79,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.4579,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.6117833980601636,
+      "wildfire_prediction_1_0": 1,
+      "wildfire_risk_score": 61.18,
+      "risk_category": "Y\u00fcksek Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Manisa",
+      "latitude": 38.6191,
+      "longitude": 27.4289,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 57.18,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.5718,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.2048834572355077,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 20.49,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Mersin",
+      "latitude": 36.8121,
+      "longitude": 34.6415,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 9.08,
+      "drought_risk_category": "D\u00fc\u015f\u00fck Risk",
+      "kuraklik_olasilik_skoru": 0.0908,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.4100627373822369,
+      "wildfire_prediction_1_0": 1,
+      "wildfire_risk_score": 41.01,
+      "risk_category": "Orta Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Mugla",
+      "latitude": 37.2153,
+      "longitude": 28.3636,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 52.84,
+      "drought_risk_category": "Orta Risk",
+      "kuraklik_olasilik_skoru": 0.5284,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.26468850761344226,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 26.47,
+      "risk_category": "Orta Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    },
+    {
+      "il": "Osmaniye",
+      "latitude": 37.0746,
+      "longitude": 36.2464,
+      "year": 2026,
+      "month": 6,
+      "drought_risk_score": 21.76,
+      "drought_risk_category": "D\u00fc\u015f\u00fck Risk",
+      "kuraklik_olasilik_skoru": 0.2176,
+      "kuraklik_sentetik_mi": 0,
+      "feature_count": 48,
+      "duplicate_count": 3,
+      "duplicate_resolution": "selected_latest_by_id",
+      "model_ready": true,
+      "model_mode": "real",
+      "model_name": "LogisticRegression",
+      "model_target": "Fire_Occurrence_1_0",
+      "threshold_used": 0.4,
+      "wildfire_probability": 0.09717324462235939,
+      "wildfire_prediction_1_0": 0,
+      "wildfire_risk_score": 9.72,
+      "risk_category": "D\u00fc\u015f\u00fck Risk",
+      "is_real_model_output": true,
+      "prediction_persisted": false
+    }
+  ],
+  "skipped": [],
+  "model_mode": "real",
+  "is_real_model_output": true,
+  "prediction_persisted": false,
+  "warning": "Real wildfire model output. Predictions are not persisted."
+}
+
+Map result details:
+  Point count: 12
+  [OK] Map points present
+
+============================================================
+TEST: Combined Risk (Antalya 2026/6 Real)
+============================================================
+Status: 200 (expected 200)
+[OK] Status code OK
+
+Response:
+{
+  "input": {
+    "province": "Antalya",
+    "basin": "Antalya Havzas\u0131",
+    "year": 2026,
+    "month": 6,
+    "model_mode": "real"
+  },
+  "drought": {
+    "drought_risk_score": 31.84,
+    "risk_category": "Orta Risk",
+    "kuraklik_olasilik_skoru": 0.3184,
+    "model_executed": false,
+    "prediction_persisted": false,
+    "source_table": "drought_risk_results"
+  },
+  "wildfire": {
+    "wildfire_probability": 0.55359817880262,
+    "wildfire_risk_score": 55.36,
+    "wildfire_prediction_1_0": 1,
+    "risk_category": "Y\u00fcksek Risk",
+    "threshold_used": 0.4,
+    "feature_count": 48,
+    "model_mode": "real",
+    "is_real_model_output": true,
+    "prediction_persisted": false
+  },
+  "integrated": {
+    "integrated_risk_score": 43.6,
+    "integrated_risk_category": "Orta Entegre Risk",
+    "dominant_driver": "Yang\u0131n riski bask\u0131n",
+    "method": "transparent_rule_based_synthesis",
+    "formula": "(drought_risk_score + wildfire_risk_score) / 2",
+    "is_trained_integrated_model": false,
+    "prediction_persisted": false,
+    "interpretation": "Kurakl\u0131k ve yang\u0131n riskleri birlikte de\u011ferlendirilmi\u015ftir; yerel ko\u015fullar ve mevsimsellik g\u00f6z \u00f6n\u00fcnde bulundurulmal\u0131d\u0131r."
+  },
+  "main_factors": [],
+  "summary": null,
+  "data_source": "drought_risk_results + wildfire_model",
+  "region": {
+    "region_id": "TR-ANT-ANT",
+    "province": "Antalya",
+    "basin": "Antalya Havzas\u0131",
+    "geographic_region": "Akdeniz",
+    "latitude": 36.8969,
+    "longitude": 30.7133
+  },
+  "features_used": {
+    "drought": {},
+    "wildfire": {}
+  },
+  "model_features": null
+}
+
+Combined result details:
+  Has drought section: True
+  Has wildfire section: True
+  Has integrated section: True
+  Wildfire probability: 0.55359817880262
+  Wildfire risk score: 55.36
+  Feature count: 48
+  Integrated risk score: 43.6
+  Is trained model: False
+
+============================================================
+TEST: Report Generation (Antalya 2026/6 Real)
+============================================================
+Status: 200 (expected 200)
+[OK] Status code OK
+
+Response:
+{
+  "province": "Antalya",
+  "basin": "Antalya Havzas\u0131",
+  "year": 2026,
+  "month": 6,
+  "title": "Entegre Kurakl\u0131k ve Yang\u0131n Risk De\u011ferlendirme Raporu",
+  "generated_at": "2026-06-09T15:30:02.773640Z",
+  "report_type": "decision_support",
+  "is_mock_report": false,
+  "source": "real_integrated_risk_flow",
+  "prediction_persisted": false,
+  "drought": {
+    "drought_risk_score": 31.84,
+    "risk_category": "Orta Risk",
+    "kuraklik_olasilik_skoru": 0.3184,
+    "model_executed": false,
+    "prediction_persisted": false,
+    "source_table": "drought_risk_results"
+  },
+  "wildfire": {
+    "wildfire_probability": 0.55359817880262,
+    "wildfire_risk_score": 55.36,
+    "wildfire_prediction_1_0": 1,
+    "risk_category": "Y\u00fcksek Risk",
+    "threshold_used": 0.4,
+    "feature_count": 48,
+    "model_mode": "real",
+    "is_real_model_output": true,
+    "prediction_persisted": false
+  },
+  "integrated": {
+    "integrated_risk_score": 43.6,
+    "integrated_risk_category": "Orta Entegre Risk",
+    "dominant_driver": "Yang\u0131n riski bask\u0131n",
+    "method": "transparent_rule_based_synthesis",
+    "formula": "(drought_risk_score + wildfire_risk_score) / 2",
+    "is_trained_integrated_model": false,
+    "prediction_persisted": false,
+    "interpretation": "Kurakl\u0131k ve yang\u0131n riskleri birlikte de\u011ferlendirilmi\u015ftir; yerel ko\u015fullar ve mevsimsellik g\u00f6z \u00f6n\u00fcnde bulundurulmal\u0131d\u0131r."
+  },
+  "sections": [
+    {
+      "heading": "\u00d6zet",
+      "content": "Bu rapor, Antalya ilinin 2026 y\u0131l\u0131 6. ay\u0131 i\u00e7in kurakl\u0131k ve yang\u0131n riski de\u011ferlendirmesini sunmaktad\u0131r.\n\nKurakl\u0131k Risk Skoru: 31.84 (Orta Risk)\nYang\u0131n Risk Skoru: 55.36 (Y\u00fcksek Risk)\nEntegre Risk Skoru: 43.60 (Orta Entegre Risk)\n\nBask\u0131n Fakt\u00f6r: Yang\u0131n riski bask\u0131n"
+    },
+    {
+      "heading": "Kurakl\u0131k Bulgusu",
+      "content": "Kurakl\u0131k Risk Skoru: 31.84\nRisk Kategorisi: Orta Risk\nKurakl\u0131k Olas\u0131l\u0131k Skoru: 0.3184\nVeri Kayna\u011f\u0131: drought_risk_results\n\nNot: Kurakl\u0131k sonu\u00e7lar\u0131, \u00f6nceden hesaplanm\u0131\u015f model \u00e7\u0131kt\u0131lar\u0131ndan okunmaktad\u0131r. Bu website i\u00e7inde kurakl\u0131k modeli \u00e7al\u0131\u015ft\u0131r\u0131lmamaktad\u0131r."
+    },
+    {
+      "heading": "Yang\u0131n Bulgusu",
+      "content": "Yang\u0131n Olas\u0131l\u0131\u011f\u0131: 0.553598\nYang\u0131n Risk Skoru: 55.36\nRisk Kategorisi: Y\u00fcksek Risk\nModel Karar\u0131 (E\u015fik >= 0.4): Yang\u0131n Riski Var\nKullan\u0131lan \u00d6zellik Say\u0131s\u0131: 48\nModel Modu: real\n\nNot: Yang\u0131n riski, e\u011fitilmi\u015f 48-\u00f6zellik lojistik regresyon modeli taraf\u0131ndan hesaplanmaktad\u0131r."
+    },
+    {
+      "heading": "Entegre De\u011ferlendirme",
+      "content": "Entegre Risk Skoru: 43.60\nEntegre Risk Kategorisi: Orta Entegre Risk\nBask\u0131n S\u00fcr\u00fcc\u00fc: Yang\u0131n riski bask\u0131n\n\nEntegre risk hesaplamas\u0131, kurakl\u0131k ve yang\u0131n risk skorlar\u0131n\u0131n \u015feffaf kural tabanl\u0131 sentezidir (ortalama):\nForm\u00fcl: (drought_risk_score + wildfire_risk_score) / 2\n\nYorum: Kurakl\u0131k ve yang\u0131n riskleri birlikte de\u011ferlendirilmi\u015ftir; yerel ko\u015fullar ve mevsimsellik g\u00f6z \u00f6n\u00fcnde bulundurulmal\u0131d\u0131r."
+    },
+    {
+      "heading": "Karar Destek Notu",
+      "content": "Bu rapor, \u00e7evresel risk g\u00f6stergelerinin karar destek ama\u00e7l\u0131 de\u011ferlendirmesidir.\n\n\u00d6nemli Uyar\u0131lar:\n- Entegre risk, ayr\u0131ca e\u011fitilmi\u015f bir makine \u00f6\u011frenmesi modeli DE\u011e\u0130LD\u0130R.\n- Bu rapor, resmi afet uyar\u0131s\u0131 veya garantili tahmin de\u011fildir.\n- Kurakl\u0131k sonu\u00e7lar\u0131, Supabase'de saklanan \u00f6n-hesaplanm\u0131\u015f \u00e7\u0131kt\u0131lardan okunmaktad\u0131r.\n- Tahminler kal\u0131c\u0131 olarak kaydedilmemi\u015ftir.\n- Lokal ko\u015fullar, mevsimsellik ve uzman yarg\u0131s\u0131 da dikkate al\u0131nmal\u0131d\u0131r."
+    },
+    {
+      "heading": "S\u0131n\u0131rl\u0131l\u0131klar",
+      "content": "- Kurakl\u0131k modeli bu website'de \u00e7al\u0131\u015ft\u0131r\u0131lmamaktad\u0131r; saklanan sonu\u00e7lar kullan\u0131lmaktad\u0131r.\n- Yang\u0131n modeli, se\u00e7ilen ay i\u00e7in temel iklim ve topo\u011frafik \u00f6zellikleri kullanmaktad\u0131r.\n- Entegre risk, basit ortalama sentezi y\u00f6ntemi ile hesaplanmaktad\u0131r.\n- \u0130l\u00e7e d\u00fczeyinden daha detayl\u0131 uzamsal \u00e7\u00f6z\u00fcn\u00fcrl\u00fck bu modele dahil edilmemi\u015ftir.\n- Ger\u00e7ek acil durum m\u00fcdahalesi, resmi afet y\u00f6netimi otoriteleri taraf\u0131ndan verilmelidir."
+    }
+  ],
+  "markdown": "# Entegre Kurakl\u0131k ve Yang\u0131n Risk De\u011ferlendirme Raporu\n\n**B\u00f6lge:** Antalya, Antalya Havzas\u0131\n**Y\u0131l/Ay:** 2026/06\n**Rapor T\u00fcr\u00fc:** Karar Destek G\u00f6stergesi\n**Olu\u015fturma Zaman\u0131:** 2026-06-09T15:30:02.773640Z\n\n## \u00d6zet\n\nBu rapor, Antalya ilinin 2026 y\u0131l\u0131 6. ay\u0131 i\u00e7in kurakl\u0131k ve yang\u0131n riski de\u011ferlendirmesini sunmaktad\u0131r.\n\nKurakl\u0131k Risk Skoru: 31.84 (Orta Risk)\nYang\u0131n Risk Skoru: 55.36 (Y\u00fcksek Risk)\nEntegre Risk Skoru: 43.60 (Orta Entegre Risk)\n\nBask\u0131n Fakt\u00f6r: Yang\u0131n riski bask\u0131n\n\n## Kurakl\u0131k Bulgusu\n\nKurakl\u0131k Risk Skoru: 31.84\nRisk Kategorisi: Orta Risk\nKurakl\u0131k Olas\u0131l\u0131k Skoru: 0.3184\nVeri Kayna\u011f\u0131: drought_risk_results\n\nNot: Kurakl\u0131k sonu\u00e7lar\u0131, \u00f6nceden hesaplanm\u0131\u015f model \u00e7\u0131kt\u0131lar\u0131ndan okunmaktad\u0131r. Bu website i\u00e7inde kurakl\u0131k modeli \u00e7al\u0131\u015ft\u0131r\u0131lmamaktad\u0131r.\n\n## Yang\u0131n Bulgusu\n\nYang\u0131n Olas\u0131l\u0131\u011f\u0131: 0.553598\nYang\u0131n Risk Skoru: 55.36\nRisk Kategorisi: Y\u00fcksek Risk\nModel Karar\u0131 (E\u015fik >= 0.4): Yang\u0131n Riski Var\nKullan\u0131lan \u00d6zellik Say\u0131s\u0131: 48\nModel Modu: real\n\nNot: Yang\u0131n riski, e\u011fitilmi\u015f 48-\u00f6zellik lojistik regresyon modeli taraf\u0131ndan hesaplanmaktad\u0131r.\n\n## Entegre De\u011ferlendirme\n\nEntegre Risk Skoru: 43.60\nEntegre Risk Kategorisi: Orta Entegre Risk\nBask\u0131n S\u00fcr\u00fcc\u00fc: Yang\u0131n riski bask\u0131n\n\nEntegre risk hesaplamas\u0131, kurakl\u0131k ve yang\u0131n risk skorlar\u0131n\u0131n \u015feffaf kural tabanl\u0131 sentezidir (ortalama):\nForm\u00fcl: (drought_risk_score + wildfire_risk_score) / 2\n\nYorum: Kurakl\u0131k ve yang\u0131n riskleri birlikte de\u011ferlendirilmi\u015ftir; yerel ko\u015fullar ve mevsimsellik g\u00f6z \u00f6n\u00fcnde bulundurulmal\u0131d\u0131r.\n\n## Karar Destek Notu\n\nBu rapor, \u00e7evresel risk g\u00f6stergelerinin karar destek ama\u00e7l\u0131 de\u011ferlendirmesidir.\n\n\u00d6nemli Uyar\u0131lar:\n- Entegre risk, ayr\u0131ca e\u011fitilmi\u015f bir makine \u00f6\u011frenmesi modeli DE\u011e\u0130LD\u0130R.\n- Bu rapor, resmi afet uyar\u0131s\u0131 veya garantili tahmin de\u011fildir.\n- Kurakl\u0131k sonu\u00e7lar\u0131, Supabase'de saklanan \u00f6n-hesaplanm\u0131\u015f \u00e7\u0131kt\u0131lardan okunmaktad\u0131r.\n- Tahminler kal\u0131c\u0131 olarak kaydedilmemi\u015ftir.\n- Lokal ko\u015fullar, mevsimsellik ve uzman yarg\u0131s\u0131 da dikkate al\u0131nmal\u0131d\u0131r.\n\n## S\u0131n\u0131rl\u0131l\u0131klar\n\n- Kurakl\u0131k modeli bu website'de \u00e7al\u0131\u015ft\u0131r\u0131lmamaktad\u0131r; saklanan sonu\u00e7lar kullan\u0131lmaktad\u0131r.\n- Yang\u0131n modeli, se\u00e7ilen ay i\u00e7in temel iklim ve topo\u011frafik \u00f6zellikleri kullanmaktad\u0131r.\n- Entegre risk, basit ortalama sentezi y\u00f6ntemi ile hesaplanmaktad\u0131r.\n- \u0130l\u00e7e d\u00fczeyinden daha detayl\u0131 uzamsal \u00e7\u00f6z\u00fcn\u00fcrl\u00fck bu modele dahil edilmemi\u015ftir.\n- Ger\u00e7ek acil durum m\u00fcdahalesi, resmi afet y\u00f6netimi otoriteleri taraf\u0131ndan verilmelidir.\n",
+  "plain_text": "======================================================================\nENTEGRE KURAKLIK VE YANGIN RISK DEGERLENDIRME RAPORU\n======================================================================\n\nB\u00f6lge: Antalya, Antalya Havzas\u0131\nY\u0131l/Ay: 2026/06\nRapor T\u00fcr\u00fc: Karar Destek G\u00f6stergesi\nOlu\u015fturma Zaman\u0131: 2026-06-09T15:30:02.773640Z\n\n----------------------------------------------------------------------\n\n\u00d6ZET\n----\n\nBu rapor, Antalya ilinin 2026 y\u0131l\u0131 6. ay\u0131 i\u00e7in kurakl\u0131k ve yang\u0131n riski de\u011ferlendirmesini sunmaktad\u0131r.\n\nKurakl\u0131k Risk Skoru: 31.84 (Orta Risk)\nYang\u0131n Risk Skoru: 55.36 (Y\u00fcksek Risk)\nEntegre Risk Skoru: 43.60 (Orta Entegre Risk)\n\nBask\u0131n Fakt\u00f6r: Yang\u0131n riski bask\u0131n\n\nKURAKLIK BULGUSU\n----------------\n\nKurakl\u0131k Risk Skoru: 31.84\nRisk Kategorisi: Orta Risk\nKurakl\u0131k Olas\u0131l\u0131k Skoru: 0.3184\nVeri Kayna\u011f\u0131: drought_risk_results\n\nNot: Kurakl\u0131k sonu\u00e7lar\u0131, \u00f6nceden hesaplanm\u0131\u015f model \u00e7\u0131kt\u0131lar\u0131ndan okunmaktad\u0131r. Bu website i\u00e7inde kurakl\u0131k modeli \u00e7al\u0131\u015ft\u0131r\u0131lmamaktad\u0131r.\n\nYANGIN BULGUSU\n--------------\n\nYang\u0131n Olas\u0131l\u0131\u011f\u0131: 0.553598\nYang\u0131n Risk Skoru: 55.36\nRisk Kategorisi: Y\u00fcksek Risk\nModel Karar\u0131 (E\u015fik >= 0.4): Yang\u0131n Riski Var\nKullan\u0131lan \u00d6zellik Say\u0131s\u0131: 48\nModel Modu: real\n\nNot: Yang\u0131n riski, e\u011fitilmi\u015f 48-\u00f6zellik lojistik regresyon modeli taraf\u0131ndan hesaplanmaktad\u0131r.\n\nENTEGRE DE\u011eERLENDIRME\n---------------------\n\nEntegre Risk Skoru: 43.60\nEntegre Risk Kategorisi: Orta Entegre Risk\nBask\u0131n S\u00fcr\u00fcc\u00fc: Yang\u0131n riski bask\u0131n\n\nEntegre risk hesaplamas\u0131, kurakl\u0131k ve yang\u0131n risk skorlar\u0131n\u0131n \u015feffaf kural tabanl\u0131 sentezidir (ortalama):\nForm\u00fcl: (drought_risk_score + wildfire_risk_score) / 2\n\nYorum: Kurakl\u0131k ve yang\u0131n riskleri birlikte de\u011ferlendirilmi\u015ftir; yerel ko\u015fullar ve mevsimsellik g\u00f6z \u00f6n\u00fcnde bulundurulmal\u0131d\u0131r.\n\nKARAR DESTEK NOTU\n-----------------\n\nBu rapor, \u00e7evresel risk g\u00f6stergelerinin karar destek ama\u00e7l\u0131 de\u011ferlendirmesidir.\n\n\u00d6nemli Uyar\u0131lar:\n- Entegre risk, ayr\u0131ca e\u011fitilmi\u015f bir makine \u00f6\u011frenmesi modeli DE\u011e\u0130LD\u0130R.\n- Bu rapor, resmi afet uyar\u0131s\u0131 veya garantili tahmin de\u011fildir.\n- Kurakl\u0131k sonu\u00e7lar\u0131, Supabase'de saklanan \u00f6n-hesaplanm\u0131\u015f \u00e7\u0131kt\u0131lardan okunmaktad\u0131r.\n- Tahminler kal\u0131c\u0131 olarak kaydedilmemi\u015ftir.\n- Lokal ko\u015fullar, mevsimsellik ve uzman yarg\u0131s\u0131 da dikkate al\u0131nmal\u0131d\u0131r.\n\nSINIRLILIKLAR\n-------------\n\n- Kurakl\u0131k modeli bu website'de \u00e7al\u0131\u015ft\u0131r\u0131lmamaktad\u0131r; saklanan sonu\u00e7lar kullan\u0131lmaktad\u0131r.\n- Yang\u0131n modeli, se\u00e7ilen ay i\u00e7in temel iklim ve topo\u011frafik \u00f6zellikleri kullanmaktad\u0131r.\n- Entegre risk, basit ortalama sentezi y\u00f6ntemi ile hesaplanmaktad\u0131r.\n- \u0130l\u00e7e d\u00fczeyinden daha detayl\u0131 uzamsal \u00e7\u00f6z\u00fcn\u00fcrl\u00fck bu modele dahil edilmemi\u015ftir.\n- Ger\u00e7ek acil durum m\u00fcdahalesi, resmi afet y\u00f6netimi otoriteleri taraf\u0131ndan verilmelidir.\n\n======================================================================"
+}
+
+Report result details:
+  Is mock report: False
+  Source: real_integrated_risk_flow
+  Prediction persisted: False
+  Section count: 6
+  [OK] Markdown present (2353 chars)
+  [OK] Plain text present (2693 chars)
+
+============================================================
+SUMMARY: 7 passed, 0 failed
+============================================================

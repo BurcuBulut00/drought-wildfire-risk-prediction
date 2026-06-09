@@ -6,10 +6,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { FeatureImportancePanel } from "@/components/risk/FeatureImportancePanel";
 import { mockFeatureImportance } from "@/lib/mockData";
+import { AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/aciklanabilirlik")({
   head: () => ({ meta: [{ title: "Açıklanabilirlik — Entegre Risk" }] }),
@@ -25,15 +27,24 @@ function Aciklanabilirlik() {
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Model Açıklanabilirliği</h1>
         <p className="text-muted-foreground text-sm mt-1">
-          SHAP-benzeri yorumlarla modelin temel sürücüleri.
+          Model sürücüleri ve karar yolları.
         </p>
       </header>
 
+      <Alert variant="default" className="border-yellow-200 bg-yellow-50">
+        <AlertTriangle className="h-4 w-4 text-yellow-600" />
+        <AlertTitle className="text-yellow-900">Prototip Görsel</AlertTitle>
+        <AlertDescription className="text-yellow-800">
+          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Gösterilen değerler örnek amaçlıdır.
+          Gerçek SHAP açıklamaları ve model güven aralıkları henüz uygulanmamıştır.
+        </AlertDescription>
+      </Alert>
+
       <div className="flex flex-wrap gap-2">
-        <Button>Mevcut Tahmin İçin Önemli Değişkenler</Button>
-        <Button variant="secondary">SHAP Görünümü</Button>
-        <Button variant="secondary">Bölgeler Arası Karşılaştırma</Button>
-        <Button variant="secondary">Model Güveni</Button>
+        <Button disabled>Mevcut Tahmin İçin Önemli Değişkenler</Button>
+        <Button variant="secondary" disabled>SHAP Görünümü</Button>
+        <Button variant="secondary" disabled>Bölgeler Arası Karşılaştırma</Button>
+        <Button variant="secondary" disabled>Model Güveni</Button>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
