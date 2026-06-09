@@ -1,4 +1,10 @@
-province,basin,year,month,temperature_c,relative_humidity,wind_speed_kmh,precipitation_mm
-Muğla,Büyük Menderes,2024,7,33.1,24,18.5,4.2
-Antalya,Batı Akdeniz,2024,8,35.7,21,22.3,2.8
-
+region_id,province,basin,year,month,temperature_avg_c,humidity_percent,wind_speed_kmh,precipitation_mm,vegetation_index,drought_score,wildfire_risk_label
+TR-ANT-ANT,Antalya,Antalya Havzası,2024,1,11.2,65,10.0,165.0,0.61,0.12,Low
+TR-ANT-ANT,Antalya,Antalya Havzası,2024,4,19.4,51,14.2,49.5,0.69,0.38,Medium
+TR-ANT-ANT,Antalya,Antalya Havzası,2024,7,35.2,22,24.6,1.6,0.31,0.91,Very High
+TR-ANT-ANT,Antalya,Antalya Havzası,2024,8,36.0,20,27.1,0.8,0.28,0.95,Very High
+TR-ANT-ANT,Antalya,Antalya Havzası,2024,10,24.3,47,15.8,37.2,0.56,0.44,Medium
+TR-MUG-BME,Muğla,Büyük Menderes,2024,7,34.1,23,26.3,2.7,0.36,0.87,Very High
+TR-ADA-SEY,Adana,Seyhan,2024,6,33.0,32,20.5,6.4,0.42,0.76,High
+TR-BAL-SUS,Balıkesir,Susurluk,2024,5,22.4,58,13.1,46.7,0.70,0.25,Low
+TR-MAN-GED,Manisa,Gediz,2024,9,29.1,35,21.4,8.3,0.48,0.69,High
