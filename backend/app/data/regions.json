@@ -1,33 +1,92 @@
 [
   {
-    "province": "Muğla",
-    "basin": "Büyük Menderes",
-    "lat": 37.2153,
-    "lng": 28.3636
-  },
-  {
+    "region_id": "TR-ANT-ANT",
     "province": "Antalya",
-    "basin": "Batı Akdeniz",
+    "basin": "Antalya Havzası",
+    "geographic_region": "Akdeniz",
+    "latitude": 36.8969,
+    "longitude": 30.7133,
     "lat": 36.8969,
     "lng": 30.7133
   },
   {
+    "region_id": "TR-ANT-BAK",
+    "province": "Antalya",
+    "basin": "Batı Akdeniz",
+    "geographic_region": "Akdeniz",
+    "latitude": 36.8969,
+    "longitude": 30.7133,
+    "lat": 36.8969,
+    "lng": 30.7133
+  },
+  {
+    "region_id": "TR-MUG-BME",
+    "province": "Muğla",
+    "basin": "Büyük Menderes",
+    "geographic_region": "Ege",
+    "latitude": 37.2153,
+    "longitude": 28.3636,
+    "lat": 37.2153,
+    "lng": 28.3636
+  },
+  {
+    "region_id": "TR-IZM-KME",
     "province": "İzmir",
     "basin": "Küçük Menderes",
+    "geographic_region": "Ege",
+    "latitude": 38.4237,
+    "longitude": 27.1428,
     "lat": 38.4237,
     "lng": 27.1428
   },
   {
+    "region_id": "TR-AYD-BME",
     "province": "Aydın",
     "basin": "Büyük Menderes",
+    "geographic_region": "Ege",
+    "latitude": 37.856,
+    "longitude": 27.8416,
     "lat": 37.856,
     "lng": 27.8416
   },
   {
+    "region_id": "TR-MER-DAK",
     "province": "Mersin",
     "basin": "Doğu Akdeniz",
+    "geographic_region": "Akdeniz",
+    "latitude": 36.8121,
+    "longitude": 34.6415,
     "lat": 36.8121,
     "lng": 34.6415
+  },
+  {
+    "region_id": "TR-ADA-SEY",
+    "province": "Adana",
+    "basin": "Seyhan",
+    "geographic_region": "Akdeniz",
+    "latitude": 37.0,
+    "longitude": 35.3213,
+    "lat": 37.0,
+    "lng": 35.3213
+  },
+  {
+    "region_id": "TR-BAL-SUS",
+    "province": "Balıkesir",
+    "basin": "Susurluk",
+    "geographic_region": "Marmara",
+    "latitude": 39.6484,
+    "longitude": 27.8826,
+    "lat": 39.6484,
+    "lng": 27.8826
+  },
+  {
+    "region_id": "TR-MAN-GED",
+    "province": "Manisa",
+    "basin": "Gediz",
+    "geographic_region": "Ege",
+    "latitude": 38.6191,
+    "longitude": 27.4289,
+    "lat": 38.6191,
+    "lng": 27.4289
   }
 ]
-

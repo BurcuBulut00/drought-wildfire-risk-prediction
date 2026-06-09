@@ -5,6 +5,7 @@ pydantic-settings
 python-dotenv
 pandas
 numpy
-scikit-learn
+scikit-learn==1.6.1
 joblib
 catboost
+supabase

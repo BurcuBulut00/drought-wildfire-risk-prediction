@@ -1,0 +1,11 @@
+{
+  "model_name": "LogisticRegression",
+  "target": "Fire_Occurrence_1_0",
+  "selected_feature_set": "With_Drought_Score",
+  "threshold": 0.4,
+  "class_weight": "balanced",
+  "uses_drought_score": true,
+  "uses_interaction_features": true,
+  "feature_count": 48,
+  "training_file": "ORMAN_YANGINI_FINAL_MERGED_2013_2021.xlsx"
+}
