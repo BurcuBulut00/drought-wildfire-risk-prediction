@@ -69,8 +69,8 @@ function AnaSayfa() {
             <CardDescription>İl · Aylık</CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Sıcaklık, nem, NDVI ve insan baskısı değişkenlerinden yangın
-            oluşum olasılığı.
+            Sıcaklık, nem, rüzgâr, yağış, toprak nemi, topoğrafya, insan baskısı, 
+            orman/fuel göstergeleri ve kuraklık skoru ile il-ay düzeyinde yangın oluşum olasılığı.
           </CardContent>
         </Card>
         <Card>
@@ -123,7 +123,7 @@ function AnaSayfa() {
         <CardHeader>
           <CardTitle className="text-base">Türkiye Geneli Risk Önizlemesi</CardTitle>
           <CardDescription>
-            Renk skalası: yeşil (düşük) → kırmızı (çok yüksek)
+            Örnek görsel önizleme — canlı risk haritası için Harita sayfasını kullanın
           </CardDescription>
         </CardHeader>
         <CardContent>

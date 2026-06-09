@@ -1,6 +1,5 @@
 from fastapi import HTTPException
 
-from app.model_box.combined_pipeline import CombinedRiskPipeline
 from app.schemas.prediction_schema import (
     CombinedPredictionRequest,
     CombinedPredictionResponse,
@@ -9,49 +8,36 @@ from app.schemas.prediction_schema import (
     LocalRegionData,
     ModelFeatures,
     WildfirePredictionResult,
+    IntegratedPredictionResult,
 )
 from app.services.local_data_service import LocalDataService
-
-
-MOCK_RISK_SCORE_BY_LABEL = {
-    "Low": 0.25,
-    "Medium": 0.55,
-    "High": 0.78,
-    "Very High": 0.92,
-}
-
-DROUGHT_MODEL_FEATURE_FIELDS = (
-    "year",
-    "month",
-    "temperature_avg_c",
-    "precipitation_mm",
-    "humidity_percent",
-    "soil_moisture_index",
-    "ndvi",
-    "spi",
+from app.services.drought_result_service import (
+    DroughtResultService,
+    DroughtResultNotFoundError,
+    DroughtResultDataAccessError,
+    InvalidDroughtScoreError,
 )
-
-WILDFIRE_MODEL_FEATURE_FIELDS = (
-    "year",
-    "month",
-    "temperature_avg_c",
-    "humidity_percent",
-    "wind_speed_kmh",
-    "precipitation_mm",
-    "vegetation_index",
-    "drought_score",
+from app.services.wildfire_prediction_service import (
+    WildfirePredictionService,
+    WildfirePredictionNotFoundError,
+    WildfirePredictionDataAccessError,
+    WildfirePredictionFeatureError,
+    WildfireRealInferenceDisabledError,
+    WildfirePredictionModelError,
 )
 
 
 class PredictionService:
     def __init__(self) -> None:
-        self._pipeline = CombinedRiskPipeline()
         self._local_data = LocalDataService()
+        self._drought_service = DroughtResultService()
+        self._wildfire_service = WildfirePredictionService()
 
     def predict_combined(
         self,
         request: CombinedPredictionRequest,
     ) -> CombinedPredictionResponse:
+        # Validate basic inputs
         self._validate_request(request)
 
         try:
@@ -59,156 +45,175 @@ class PredictionService:
                 request.province,
                 request.basin,
             )
-            drought_record = self._local_data.find_drought_record(
-                request.province,
-                request.basin,
-                request.year,
-                request.month,
-            )
-            wildfire_record = self._local_data.find_wildfire_record(
-                request.province,
-                request.basin,
-                request.year,
-                request.month,
-            )
         except RuntimeError as error:
             raise HTTPException(status_code=500, detail=str(error)) from error
-
-        key_description = (
-            f"{request.province} / {request.basin} / "
-            f"{request.year} / {request.month}"
-        )
 
         if region is None:
             raise HTTPException(
                 status_code=404,
                 detail=f"Local region not found for {request.province} / {request.basin}",
             )
-        if drought_record is None:
+
+        # Read stored drought result
+        try:
+            drought = self._drought_service.get_annual_drought_result(
+                request.province,
+                request.year,
+            )
+        except DroughtResultNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except (DroughtResultDataAccessError, InvalidDroughtScoreError) as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail="Unexpected error loading drought result.") from exc
+
+        # Run wildfire inference for the single selected month
+        model_mode = request.model_mode or "real"
+        try:
+            wildfire_pred = self._wildfire_service.predict_next_3_months_mock(
+                il=request.province,
+                start_year=request.year,
+                start_month=request.month,
+                model_mode=model_mode,
+            )
+        except WildfireRealInferenceDisabledError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except WildfirePredictionNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except WildfirePredictionFeatureError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except (WildfirePredictionDataAccessError, WildfirePredictionModelError) as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail="Unexpected error during wildfire inference.") from exc
+
+        # Extract the monthly result matching requested year/month
+        monthly_results = wildfire_pred.get("results", [])
+        matching = next(
+            (r for r in monthly_results if r.get("year") == request.year and r.get("month") == request.month),
+            None,
+        )
+
+        if matching is None:
             raise HTTPException(
                 status_code=404,
-                detail=f"Local drought feature record not found for {key_description}",
-            )
-        if wildfire_record is None:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Local wildfire feature record not found for {key_description}",
+                detail=f"No wildfire prediction available for {request.province} {request.year}/{request.month}",
             )
 
-        prediction = self._pipeline.predict(request)
-        model_features = self._build_model_features(
-            region,
-            drought_record,
-            wildfire_record,
+        # Build wildfire result object
+        # Try to extract common field names safely
+        wildfire_probability = (
+            matching.get("wildfire_probability")
+            or matching.get("fire_occurrence_probability")
+            or matching.get("wildfire_probability_score")
+            or 0.0
         )
-        drought_result, wildfire_result = self._build_demo_results(
-            prediction,
-            drought_record,
-            wildfire_record,
-        )
-
-        return self._build_response(
-            prediction,
-            region,
-            drought_record,
-            wildfire_record,
-            model_features,
-            drought_result,
-            wildfire_result,
+        wildfire_risk_score = (
+            matching.get("wildfire_risk_score")
+            or matching.get("wildfire_risk")
+            or (wildfire_probability * 100 if isinstance(wildfire_probability, (int, float)) else 0.0)
         )
 
-    @staticmethod
-    def _build_model_features(
-        region: dict[str, object],
-        drought_record: dict[str, str],
-        wildfire_record: dict[str, str],
-    ) -> ModelFeatures:
-        shared_location_features = {
-            "latitude": float(region["latitude"]),
-            "longitude": float(region["longitude"]),
-        }
-
-        return ModelFeatures(
-            drought={
-                **shared_location_features,
-                **PredictionService._select_numeric_features(
-                    drought_record,
-                    DROUGHT_MODEL_FEATURE_FIELDS,
-                ),
-            },
-            wildfire={
-                **shared_location_features,
-                **PredictionService._select_numeric_features(
-                    wildfire_record,
-                    WILDFIRE_MODEL_FEATURE_FIELDS,
-                ),
-            },
+        wildfire_result = WildfirePredictionResult(
+            wildfire_probability=float(wildfire_probability),
+            wildfire_risk_score=float(wildfire_risk_score),
+            wildfire_prediction_1_0=int(matching.get("wildfire_prediction_1_0") or matching.get("wildfire_prediction") or 0),
+            risk_category=matching.get("risk_category") or matching.get("risk_category") ,
+            threshold_used=(matching.get("threshold_used") if matching.get("threshold_used") is not None else None),
+            feature_count=(matching.get("feature_count") if matching.get("feature_count") is not None else None),
+            model_mode=model_mode,
+            is_real_model_output=(model_mode == "real"),
+            prediction_persisted=False,
         )
 
-    @staticmethod
-    def _build_demo_results(
-        prediction: CombinedPredictionResponse,
-        drought_record: dict[str, str],
-        wildfire_record: dict[str, str],
-    ) -> tuple[DroughtPredictionResult, WildfirePredictionResult]:
-        drought_label = drought_record["drought_risk_label"]
-        wildfire_label = wildfire_record["wildfire_risk_label"]
-
-        drought_result = prediction.drought.model_copy(
-            update={
-                "risk_label": drought_label,
-                "risk_score": MOCK_RISK_SCORE_BY_LABEL.get(
-                    drought_label,
-                    prediction.drought.risk_score,
-                ),
-            }
-        )
-        wildfire_result = prediction.wildfire.model_copy(
-            update={
-                "risk_level": wildfire_label,
-                "fire_occurrence_probability": MOCK_RISK_SCORE_BY_LABEL.get(
-                    wildfire_label,
-                    prediction.wildfire.fire_occurrence_probability,
-                ),
-            }
+        # Build drought result object
+        drought_result = DroughtPredictionResult(
+            drought_risk_score=float(drought["drought_risk_score"]),
+            risk_category=drought.get("risk_category"),
+            kuraklik_olasilik_skoru=float(drought.get("kuraklik_olasilik_skoru")),
+            model_executed=False,
+            prediction_persisted=False,
+            source_table=drought.get("source", "drought_risk_results"),
         )
 
-        return drought_result, wildfire_result
+        # Integrated synthesis (transparent rule)
+        try:
+            integrated_score = round((drought_result.drought_risk_score + wildfire_result.wildfire_risk_score) / 2.0, 2)
+        except Exception:
+            integrated_score = round(float(drought_result.drought_risk_score), 2)
 
-    @staticmethod
-    def _build_response(
-        prediction: CombinedPredictionResponse,
-        region: dict[str, object],
-        drought_record: dict[str, str],
-        wildfire_record: dict[str, str],
-        model_features: ModelFeatures,
-        drought_result: DroughtPredictionResult,
-        wildfire_result: WildfirePredictionResult,
-    ) -> CombinedPredictionResponse:
-        return prediction.model_copy(
-            update={
-                "drought": drought_result,
-                "wildfire": wildfire_result,
-                "data_source": "local_files",
-                "region": LocalRegionData(
-                    region_id=str(region["region_id"]),
-                    province=str(region["province"]),
-                    basin=str(region["basin"]),
-                    geographic_region=str(region["geographic_region"]),
-                    latitude=float(region["latitude"]),
-                    longitude=float(region["longitude"]),
-                ),
-                "features_used": LocalFeaturesUsed(
-                    drought=PredictionService._serialize_feature_record(
-                        drought_record
-                    ),
-                    wildfire=PredictionService._serialize_feature_record(
-                        wildfire_record
-                    ),
-                ),
-                "model_features": model_features,
-            }
+        # Category bands
+        if integrated_score < 25:
+            integrated_category = "Düşük Entegre Risk"
+        elif integrated_score < 50:
+            integrated_category = "Orta Entegre Risk"
+        elif integrated_score < 75:
+            integrated_category = "Yüksek Entegre Risk"
+        else:
+            integrated_category = "Kritik Entegre Risk"
+
+        # Dominant driver
+        drought_val = float(drought_result.drought_risk_score)
+        wildfire_val = float(wildfire_result.wildfire_risk_score)
+        if wildfire_val - drought_val >= 15:
+            dominant = "Yangın riski baskın"
+        elif drought_val - wildfire_val >= 15:
+            dominant = "Kuraklık riski baskın"
+        else:
+            dominant = "Kuraklık ve yangın birlikte etkili"
+
+        # Interpretation
+        if drought_val >= 75 and wildfire_val >= 75:
+            interpretation = (
+                "Kuraklık ve yangın riski birlikte yüksek; birleşik çevresel stres artmıştır."
+            )
+        elif wildfire_val >= 60 and drought_val >= 40:
+            interpretation = (
+                "Yangın riski baskın görünmektedir; kuraklık skoru yangın modeline destekleyici öncül risk katmanı olarak aktarılmıştır."
+            )
+        elif drought_val >= 60 and wildfire_val < 50:
+            interpretation = (
+                "Kuraklık stresi belirgindir ancak seçilen ay için yangın olasılığı daha sınırlıdır."
+            )
+        else:
+            interpretation = (
+                "Kuraklık ve yangın riskleri birlikte değerlendirilmiştir; yerel koşullar ve mevsimsellik göz önünde bulundurulmalıdır."
+            )
+
+        integrated_result = IntegratedPredictionResult(
+            integrated_risk_score=float(integrated_score),
+            integrated_risk_category=integrated_category,
+            dominant_driver=dominant,
+            interpretation=interpretation,
         )
+
+        # Build final response
+        response = CombinedPredictionResponse(
+            input=request,
+            drought=drought_result,
+            wildfire=wildfire_result,
+            integrated=integrated_result,
+            main_factors=[],
+            summary=None,
+            data_source="drought_risk_results + wildfire_model",
+            region=LocalRegionData(
+                region_id=str(region.get("region_id")),
+                province=str(region.get("province")),
+                basin=str(region.get("basin")),
+                geographic_region=str(region.get("geographic_region")),
+                latitude=float(region.get("latitude")),
+                longitude=float(region.get("longitude")),
+            ),
+            features_used=LocalFeaturesUsed(
+                drought=self._serialize_feature_record({}),
+                wildfire=self._serialize_feature_record({}),
+            ),
+            model_features=None,
+        )
+
+        return response
 
     @staticmethod
     def _validate_request(request: CombinedPredictionRequest) -> None:

@@ -68,19 +68,39 @@ export interface CombinedPredictionRequest {
   basin: string;
   year: number;
   month: number;
+  model_mode?: "real" | "mock";
 }
 
 export interface DroughtPredictionResult {
-  risk_score: number;
-  risk_label: string;
-  target: string;
+  drought_risk_score: number;
+  risk_category: string | null;
+  kuraklik_olasilik_skoru: number;
+  model_executed: false;
+  prediction_persisted: false;
+  source_table: string;
 }
 
 export interface WildfirePredictionResult {
-  fire_occurrence_probability: number;
-  large_fire_probability: number;
-  burned_area_regime: string;
-  risk_level: string;
+  wildfire_probability: number;
+  wildfire_risk_score: number;
+  wildfire_prediction_1_0: number;
+  risk_category: string | null;
+  threshold_used?: number | null;
+  feature_count?: number | null;
+  model_mode: "real" | "mock";
+  is_real_model_output: boolean;
+  prediction_persisted: false;
+}
+
+export interface IntegratedPredictionResult {
+  integrated_risk_score: number;
+  integrated_risk_category: string;
+  dominant_driver: string;
+  method: string;
+  formula: string;
+  is_trained_integrated_model: false;
+  prediction_persisted: false;
+  interpretation?: string | null;
 }
 
 export type LocalFeatureValue = string | number | boolean | null;
@@ -103,8 +123,9 @@ export interface CombinedPredictionResponse {
   input: CombinedPredictionRequest;
   drought: DroughtPredictionResult;
   wildfire: WildfirePredictionResult;
+  integrated: IntegratedPredictionResult;
   main_factors: string[];
-  summary: string;
+  summary?: string;
   data_source?: string | null;
   region?: LocalRegionData | null;
   features_used?: LocalFeaturesUsed | null;
@@ -146,14 +167,64 @@ export interface ReportGenerateRequest {
   basin: string;
   year: number;
   month: number;
-  prediction_result?: CombinedPredictionResponse;
+  model_mode?: "real" | "mock";
+  report_format?: string;
+}
+
+export interface ReportSection {
+  heading: string;
+  content: string;
+}
+
+export interface ReportDroughtResult {
+  drought_risk_score: number;
+  risk_category: string;
+  kuraklik_olasilik_skoru: number;
+  model_executed: boolean;
+  prediction_persisted: boolean;
+  source_table: string;
+}
+
+export interface ReportWildfireResult {
+  wildfire_probability: number;
+  wildfire_risk_score: number;
+  wildfire_prediction_1_0: number;
+  risk_category: string;
+  threshold_used: number | null;
+  feature_count: number | null;
+  model_mode: string;
+  is_real_model_output: boolean;
+  prediction_persisted: boolean;
+}
+
+export interface ReportIntegratedResult {
+  integrated_risk_score: number;
+  integrated_risk_category: string;
+  dominant_driver: string;
+  method: string;
+  formula: string;
+  is_trained_integrated_model: boolean;
+  prediction_persisted: boolean;
+  interpretation: string;
 }
 
 export interface ReportGenerateResponse {
-  report?: string;
-  report_text?: string;
-  summary?: string;
-  [key: string]: unknown;
+  province: string;
+  basin: string;
+  year: number;
+  month: number;
+  title: string;
+  generated_at: string;
+  report_type: string;
+  is_mock_report: boolean;
+  source: string;
+  prediction_persisted: boolean;
+  drought: ReportDroughtResult;
+  wildfire: ReportWildfireResult;
+  integrated: ReportIntegratedResult;
+  sections: ReportSection[];
+  markdown: string;
+  plain_text: string;
 }
 
 export type WildfireModelMode = "mock" | "real";
@@ -294,6 +365,92 @@ export interface WildfireByAddressResponse {
   prediction: WildfireNext3MonthsResponse;
 }
 
+export interface WildfireMapRequest {
+  year: number;
+  month: number;
+  include_unavailable?: boolean;
+  model_mode?: WildfireModelMode;
+}
+
+interface WildfireMapPointBase {
+  il: string;
+  latitude: number;
+  longitude: number;
+  year: number;
+  month: number;
+  drought_risk_score: number;
+  drought_risk_category: string;
+  kuraklik_olasilik_skoru: number;
+  kuraklik_sentetik_mi: 0;
+  feature_count: number;
+  duplicate_count: number | null;
+  duplicate_resolution: string | null;
+  prediction_persisted: false;
+}
+
+export interface WildfireMapMockPoint extends WildfireMapPointBase {
+  model_ready: false;
+  model_mode: "mock";
+  is_real_model_output: false;
+  mock_wildfire_risk_score: number;
+  mock_risk_category: "MOCK_ONLY";
+}
+
+export interface WildfireMapRealPoint extends WildfireMapPointBase {
+  model_ready: true;
+  model_mode: "real";
+  model_name: "LogisticRegression";
+  model_target: "Fire_Occurrence_1_0";
+  threshold_used: number;
+  wildfire_probability: number;
+  wildfire_prediction_1_0: 0 | 1;
+  wildfire_risk_score: number;
+  risk_category: string;
+  is_real_model_output: true;
+}
+
+export type WildfireMapPoint = WildfireMapMockPoint | WildfireMapRealPoint;
+
+export interface WildfireMapSkippedItem {
+  il: string;
+  reason: string;
+}
+
+export interface WildfireMapResponse {
+  year: number;
+  month: number;
+  point_count: number;
+  skipped_count: number;
+  points: WildfireMapPoint[];
+  skipped: WildfireMapSkippedItem[];
+  model_mode: WildfireModelMode;
+  is_real_model_output: boolean;
+  prediction_persisted: false;
+  warning: string;
+}
+
+export interface DroughtResultRequest {
+  il: string;
+  year: number;
+}
+
+export interface DroughtResultResponse {
+  il: string;
+  year: number;
+  drought_risk_score: number;
+  risk_category: string | null;
+  kuraklik_olasilik_skoru: number;
+  source_table: string;
+  model_executed: false;
+  prediction_persisted: false;
+}
+
+export interface DroughtAvailabilityResponse {
+  available_years: number[];
+  available_cities: string[];
+  total_results: number;
+}
+
 export function getHealth(): Promise<HealthResponse> {
   return apiRequest<HealthResponse>("/health");
 }
@@ -375,4 +532,26 @@ export function predictWildfireByAddress(
       },
     },
   );
+}
+
+export function predictWildfireMap(payload: WildfireMapRequest): Promise<WildfireMapResponse> {
+  return apiRequest<WildfireMapResponse, WildfireMapRequest>("/predict/forest-fire/map", {
+    method: "POST",
+    body: {
+      ...payload,
+      include_unavailable: payload.include_unavailable ?? false,
+      model_mode: payload.model_mode ?? DEFAULT_WILDFIRE_MODEL_MODE,
+    },
+  });
+}
+
+export function getDroughtAvailability(): Promise<DroughtAvailabilityResponse> {
+  return apiRequest<DroughtAvailabilityResponse>("/predict/drought/availability");
+}
+
+export function getDroughtResult(payload: DroughtResultRequest): Promise<DroughtResultResponse> {
+  return apiRequest<DroughtResultResponse, DroughtResultRequest>("/predict/drought/result", {
+    method: "POST",
+    body: payload,
+  });
 }

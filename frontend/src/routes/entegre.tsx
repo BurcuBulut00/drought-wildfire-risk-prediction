@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProbabilityGauge } from "@/components/risk/ProbabilityGauge";
 import { useRegion } from "@/components/providers/RegionContext";
-import { mockDroughtPrediction, mockFirePrediction } from "@/lib/mockData";
-import { generateReport, predictCombined, type CombinedPredictionResponse } from "@/lib/api";
+import { predictCombined, generateReport, type CombinedPredictionResponse, type ReportGenerateResponse } from "@/lib/api";
 import {
   Radar,
   RadarChart,
@@ -131,14 +130,11 @@ function EntegreRisk() {
     React.useState<CombinedPredictionResponse | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
-  const [reportText, setReportText] = React.useState<string | null>(null);
+  const [reportResponse, setReportResponse] = React.useState<ReportGenerateResponse | null>(null);
   const [isReportLoading, setIsReportLoading] = React.useState(false);
   const [reportErrorMessage, setReportErrorMessage] = React.useState<string | null>(null);
-  const drought = mockDroughtPrediction(havza, yil);
-  const fire = mockFirePrediction(il, ay, "Fire_Occurrence_1_0");
-  const droughtProbability = combinedPrediction?.drought.risk_score ?? drought.probability;
-  const fireProbability =
-    combinedPrediction?.wildfire.fire_occurrence_probability ?? fire.probability;
+  const droughtProbability = combinedPrediction?.drought.kuraklik_olasilik_skoru ?? 0;
+  const fireProbability = combinedPrediction?.wildfire.wildfire_probability ?? 0;
 
   let senaryo = "Düşük Etkileşim";
   if (droughtProbability > 0.6 && fireProbability > 0.6) senaryo = "Kritik Hidro-İklimsel Stres";
@@ -146,7 +142,7 @@ function EntegreRisk() {
 
   async function runCombinedPrediction() {
     setErrorMessage(null);
-    setReportText(null);
+    setReportResponse(null);
     setReportErrorMessage(null);
     setIsLoading(true);
 
@@ -156,6 +152,7 @@ function EntegreRisk() {
         basin: havza,
         year: Number(yil),
         month: getMonthNumber(ay),
+        model_mode: "real",
       });
 
       setCombinedPrediction(response);
@@ -168,28 +165,109 @@ function EntegreRisk() {
   }
 
   async function runReportGeneration() {
-    if (!combinedPrediction) return;
+    if (!combinedPrediction) {
+      setReportErrorMessage("Rapor oluşturmak için önce birleşik risk değerlendirmesi yapmalısınız.");
+      return;
+    }
 
     setReportErrorMessage(null);
     setIsReportLoading(true);
 
     try {
       const response = await generateReport({
-        province: il,
-        basin: havza,
-        year: Number(yil),
-        month: getMonthNumber(ay),
-        prediction_result: combinedPrediction,
+        province: combinedPrediction.input.province,
+        basin: combinedPrediction.input.basin,
+        year: combinedPrediction.input.year,
+        month: combinedPrediction.input.month,
+        model_mode: "real",
+        report_format: "decision_support",
       });
 
-      setReportText(extractReportText(response));
-    } catch {
-      setReportErrorMessage(
-        "Rapor oluşturulurken bir hata oluştu. Lütfen backend servisinin çalıştığından emin olun.",
-      );
+      setReportResponse(response);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "Bilinmeyen bir hata oluştu.";
+      setReportErrorMessage(`Rapor oluşturulamadı. ${detail}`);
     } finally {
       setIsReportLoading(false);
     }
+  }
+
+  function downloadJSON() {
+    if (!reportResponse) return;
+    const jsonContent = JSON.stringify(reportResponse, null, 2);
+    downloadFile(jsonContent, "application/json", "rapor.json");
+  }
+
+  function downloadMarkdown() {
+    if (!reportResponse) return;
+    downloadFile(reportResponse.markdown, "text/markdown", "rapor.md");
+  }
+
+  function downloadPlainText() {
+    if (!reportResponse) return;
+    downloadFile(reportResponse.plain_text, "text/plain", "rapor.txt");
+  }
+
+  function downloadCSV() {
+    if (!reportResponse) return;
+    const { drought, wildfire, integrated } = reportResponse;
+    const csvRows = [
+      ["Alan", "Değer"],
+      ["Bölge", reportResponse.province],
+      ["Havza", reportResponse.basin],
+      ["Yıl", reportResponse.year.toString()],
+      ["Ay", reportResponse.month.toString()],
+      [""],
+      ["Kuraklık Risk Skoru", drought.drought_risk_score.toString()],
+      ["Kuraklık Risk Kategorisi", drought.risk_category],
+      ["Kuraklık Olasılık Skoru", drought.kuraklik_olasilik_skoru.toFixed(4)],
+      ["Kuraklık Modeli Çalıştırıldı mı?", drought.model_executed ? "Evet" : "Hayır"],
+      [""],
+      ["Yangın Olasılığı", wildfire.wildfire_probability.toFixed(6)],
+      ["Yangın Risk Skoru", wildfire.wildfire_risk_score.toFixed(2)],
+      ["Yangın Risk Kategorisi", wildfire.risk_category],
+      ["Yangın Tahmini (0/1)", wildfire.wildfire_prediction_1_0.toString()],
+      ["Kullanılan Eşik", wildfire.threshold_used?.toString() || "N/A"],
+      ["Kullanılan Özellik Sayısı", wildfire.feature_count?.toString() || "N/A"],
+      [""],
+      ["Entegre Risk Skoru", integrated.integrated_risk_score.toFixed(2)],
+      ["Entegre Risk Kategorisi", integrated.integrated_risk_category],
+      ["Baskın Sürücü", integrated.dominant_driver],
+      ["Yöntem", integrated.method],
+      ["Formül", integrated.formula],
+      ["Ayrı bir eğitilmiş entegre model mi?", integrated.is_trained_integrated_model ? "Evet" : "Hayır"],
+      ["Tahminin kalıcı olarak kaydedilip kaydedilmediği", integrated.prediction_persisted ? "Evet" : "Hayır"],
+      ["Yorumlama", integrated.interpretation],
+    ];
+
+    const csvContent = csvRows.map((row) => row.map((cell) => `"${cell}"`).join(",")).join("\n");
+    downloadFile(csvContent, "text/csv", "rapor_ozet.csv");
+  }
+
+  function downloadFile(content: string, mimeType: string, filename: string) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function printReport() {
+    if (!reportResponse) return;
+    const printWindow = window.open("", "", "height=600,width=800");
+    if (!printWindow) {
+      alert("Tarayıcınız pop-up pencereleri engelliyordur. Lütfen izin verin.");
+      return;
+    }
+    printWindow.document.write("<pre style='font-family: monospace; white-space: pre-wrap; word-wrap: break-word;'>");
+    printWindow.document.write(reportResponse.plain_text);
+    printWindow.document.write("</pre>");
+    printWindow.document.close();
+    printWindow.print();
   }
 
   const radarData = [
@@ -247,7 +325,7 @@ function EntegreRisk() {
       {combinedPrediction && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Backend Model Sonuçları</CardTitle>
+            <CardTitle className="text-base">Gerçek Model Sonuçları</CardTitle>
             <CardDescription>
               {combinedPrediction.input.province} · {combinedPrediction.input.basin} ·{" "}
               {combinedPrediction.input.month}/{combinedPrediction.input.year}
@@ -256,22 +334,24 @@ function EntegreRisk() {
           <CardContent className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <p className="text-xs text-muted-foreground">Kuraklık Risk Seviyesi</p>
-                <p className="font-semibold">{combinedPrediction.drought.risk_label}</p>
+                <p className="text-xs text-muted-foreground">Kuraklık Risk Kategorisi</p>
+                <p className="font-semibold">{combinedPrediction.drought.risk_category}</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Yangın Risk Seviyesi</p>
-                <p className="font-semibold">{combinedPrediction.wildfire.risk_level}</p>
+                <p className="text-xs text-muted-foreground">Yangın Risk Kategorisi</p>
+                <p className="font-semibold">{combinedPrediction.wildfire.risk_category}</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Büyük Yangın Olasılığı</p>
+                <p className="text-xs text-muted-foreground">Yangın Olasılığı</p>
                 <p className="font-semibold tabular-nums">
-                  {formatPercentage(combinedPrediction.wildfire.large_fire_probability)}
+                  {formatPercentage(combinedPrediction.wildfire.wildfire_probability)}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Yanmış Alan Rejimi</p>
-                <p className="font-semibold">{combinedPrediction.wildfire.burned_area_regime}</p>
+                <p className="text-xs text-muted-foreground">Yangın Risk Skoru</p>
+                <p className="font-semibold tabular-nums">
+                  {combinedPrediction.wildfire.wildfire_risk_score.toFixed(2)}
+                </p>
               </div>
             </div>
 
@@ -290,6 +370,26 @@ function EntegreRisk() {
                   {combinedPrediction.summary}
                 </p>
               </div>
+            </div>
+
+            <div className="grid gap-4">
+              <h3 className="text-sm font-semibold">Entegre Karar Destek Sonucu</h3>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs text-muted-foreground">Entegre Risk Skoru</p>
+                  <p className="text-2xl font-semibold">{combinedPrediction.integrated.integrated_risk_score.toFixed(2)}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Kategori</p>
+                  <p className="font-semibold">{combinedPrediction.integrated.integrated_risk_category}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Baskın Sürücü</p>
+                  <p className="font-semibold">{combinedPrediction.integrated.dominant_driver}</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground">Yöntem: Şeffaf kural tabanlı sentez — ayrı bir eğitilmiş entegre model değildir.</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{combinedPrediction.integrated.interpretation}</p>
             </div>
           </CardContent>
         </Card>
@@ -314,23 +414,62 @@ function EntegreRisk() {
         )}
       </div>
 
-      {reportText && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Karar Destek Raporu</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-              {reportText}
-            </p>
-          </CardContent>
-        </Card>
+      {reportResponse && (
+        <>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">{reportResponse.title}</CardTitle>
+              <CardDescription>
+                {reportResponse.province} · {reportResponse.basin} · {reportResponse.year}/{reportResponse.month}
+              </CardDescription>
+              <div className="flex flex-wrap gap-2 mt-3">
+                <Badge variant="outline">Gerçek entegre akıştan üretildi</Badge>
+                <Badge variant="outline">Mock rapor değil</Badge>
+                <Badge variant="outline">Tahmin kaydedilmedi</Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {reportResponse.sections.map((section, idx) => (
+                <div key={idx}>
+                  <h3 className="text-sm font-semibold mb-2">{section.heading}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
+                    {section.content}
+                  </p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Raporu İndir</CardTitle>
+              <CardDescription>Raporu çeşitli formatlarda indirebilirsiniz.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              <Button onClick={downloadJSON} variant="outline" size="sm">
+                JSON İndir
+              </Button>
+              <Button onClick={downloadMarkdown} variant="outline" size="sm">
+                Markdown İndir
+              </Button>
+              <Button onClick={downloadPlainText} variant="outline" size="sm">
+                Metin İndir
+              </Button>
+              <Button onClick={downloadCSV} variant="outline" size="sm">
+                CSV Özet İndir
+              </Button>
+              <Button onClick={printReport} variant="outline" size="sm">
+                Yazdır / PDF Olarak Kaydet
+              </Button>
+            </CardContent>
+          </Card>
+        </>
       )}
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Sürücü Karşılaştırması</CardTitle>
-          <CardDescription>Kuraklık vs Yangın — temel değişken eksenlerinde</CardDescription>
+          <CardTitle className="text-base">Sürücü Karşılaştırması (Görsel)</CardTitle>
+          <CardDescription>Görsel karşılaştırma — kural tabanlı sentezden türetilmiştir.</CardDescription>
         </CardHeader>
         <CardContent style={{ height: 380 }}>
           <ResponsiveContainer width="100%" height="100%">
@@ -365,8 +504,8 @@ function EntegreRisk() {
         <Button onClick={runCombinedPrediction} disabled={isLoading}>
           {isLoading ? "Risk değerlendirmesi hesaplanıyor..." : "Birleşik Risk Değerlendirmesi"}
         </Button>
-        <Button variant="secondary">Kuraklık vs Yangın Sürücülerini Karşılaştır</Button>
-        <Button variant="secondary">Etkileşim Görünümü</Button>
+        <Button variant="secondary" disabled>Kuraklık vs Yangın Sürücülerini Karşılaştır</Button>
+        <Button variant="secondary" disabled>Etkileşim Görünümü</Button>
       </div>
 
       {errorMessage && (

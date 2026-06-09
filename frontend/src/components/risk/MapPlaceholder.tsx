@@ -1,4 +1,6 @@
 import * as React from "react";
+import type { WildfireMapPoint } from "@/lib/api";
+import { RISK_COLORS, wildfireRiskLevel } from "@/lib/riskColors";
 
 const TURKEY_CITIES: { name: string; lat: number; lng: number; risk: string }[] = [
   { name: "Antalya", lat: 36.9, lng: 30.7, risk: "var(--risk-cok-yuksek)" },
@@ -13,55 +15,150 @@ const TURKEY_CITIES: { name: string; lat: number; lng: number; risk: string }[] 
   { name: "Manisa", lat: 38.6, lng: 27.4, risk: "var(--risk-yuksek)" },
 ];
 
-export function MapPlaceholder({ height = 360 }: { height?: number }) {
+function getPointDisplay(point: WildfireMapPoint) {
+  if (point.model_mode === "real") {
+    return {
+      probability: point.wildfire_probability,
+      score: point.wildfire_risk_score,
+      category: point.risk_category,
+      decision: point.wildfire_prediction_1_0 === 1 ? "Risk var (1)" : "Risk yok (0)",
+      threshold: String(point.threshold_used),
+    };
+  }
+
+  return {
+    probability: point.mock_wildfire_risk_score / 100,
+    score: point.mock_wildfire_risk_score,
+    category: point.mock_risk_category,
+    decision: "Mock çıktı",
+    threshold: "-",
+  };
+}
+
+export function MapPlaceholder({
+  height = 360,
+  points,
+}: {
+  height?: number;
+  points?: WildfireMapPoint[];
+}) {
   const [Comp, setComp] = React.useState<React.ReactNode>(null);
 
   React.useEffect(() => {
     let cancelled = false;
+    setComp(null);
+
     (async () => {
-      const L = await import("leaflet");
       const RL = await import("react-leaflet");
-
-      // Fix default icon
-      delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
-      L.Icon.Default.mergeOptions({
-        iconRetinaUrl:
-          "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-        iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-        shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-      });
-
       if (cancelled) return;
 
       setComp(
         <RL.MapContainer
           center={[39, 35]}
           zoom={5}
-          scrollWheelZoom={false}
+          scrollWheelZoom
           style={{ height: "100%", width: "100%" }}
-          aria-label="Türkiye risk haritası"
+          aria-label="Türkiye yangın risk haritası"
         >
           <RL.TileLayer
-            attribution='&copy; OpenStreetMap'
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {TURKEY_CITIES.map((c) => (
-            <RL.CircleMarker
-              key={c.name}
-              center={[c.lat, c.lng]}
-              radius={12}
-              pathOptions={{ color: c.risk, fillColor: c.risk, fillOpacity: 0.7, weight: 2 }}
-            >
-              <RL.Tooltip>{c.name}</RL.Tooltip>
-            </RL.CircleMarker>
-          ))}
+
+          {points === undefined
+            ? TURKEY_CITIES.map((city) => (
+                <RL.CircleMarker
+                  key={city.name}
+                  center={[city.lat, city.lng]}
+                  radius={12}
+                  pathOptions={{
+                    color: city.risk,
+                    fillColor: city.risk,
+                    fillOpacity: 0.7,
+                    weight: 2,
+                  }}
+                >
+                  <RL.Tooltip>{city.name}</RL.Tooltip>
+                </RL.CircleMarker>
+              ))
+            : points.map((point) => {
+                const display = getPointDisplay(point);
+                const level = wildfireRiskLevel(display.category, display.score);
+                const color = RISK_COLORS[level];
+
+                return (
+                  <RL.CircleMarker
+                    key={`${point.il}-${point.year}-${point.month}`}
+                    center={[point.latitude, point.longitude]}
+                    radius={10 + Math.min(5, display.score / 25)}
+                    pathOptions={{
+                      color,
+                      fillColor: color,
+                      fillOpacity: 0.78,
+                      weight: 2,
+                    }}
+                  >
+                    <RL.Tooltip>
+                      {point.il}: {display.score.toFixed(2)}
+                    </RL.Tooltip>
+                    <RL.Popup>
+                      <div className="min-w-56 space-y-2 text-sm">
+                        <div>
+                          <p className="font-bold">{point.il}</p>
+                          <p className="text-xs text-gray-500">
+                            {point.year} / {point.month}
+                          </p>
+                        </div>
+                        <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
+                          <dt>Risk Skoru</dt>
+                          <dd className="font-semibold">{display.score.toFixed(2)}</dd>
+                          <dt>Risk Kategorisi</dt>
+                          <dd className="font-semibold">{display.category}</dd>
+                          <dt>Yangın Olasılığı</dt>
+                          <dd className="font-semibold">
+                            {(display.probability * 100).toFixed(2)}%
+                          </dd>
+                          <dt>Model Kararı</dt>
+                          <dd className="font-semibold">{display.decision}</dd>
+                          <dt>Karar Eşiği</dt>
+                          <dd className="font-semibold">{display.threshold}</dd>
+                          <dt>Özellik Sayısı</dt>
+                          <dd className="font-semibold">{point.feature_count}</dd>
+                          <dt>Model Modu</dt>
+                          <dd className="font-semibold">{point.model_mode}</dd>
+                          <dt>Gerçek Model Çıktısı</dt>
+                          <dd className="font-semibold">
+                            {point.is_real_model_output ? "Evet" : "Hayır"}
+                          </dd>
+                          <dt>Kaydedildi</dt>
+                          <dd className="font-semibold">
+                            {point.prediction_persisted ? "Evet" : "Hayır"}
+                          </dd>
+                        </dl>
+                        <p
+                          className={
+                            point.is_real_model_output
+                              ? "font-semibold text-green-700"
+                              : "font-semibold text-amber-700"
+                          }
+                        >
+                          {point.is_real_model_output
+                            ? "Gerçek model çıktısı"
+                            : "Mock çıktı — gerçek model sonucu değildir"}
+                        </p>
+                      </div>
+                    </RL.Popup>
+                  </RL.CircleMarker>
+                );
+              })}
         </RL.MapContainer>,
       );
     })();
+
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [points]);
 
   return (
     <div
@@ -71,7 +168,7 @@ export function MapPlaceholder({ height = 360 }: { height?: number }) {
     >
       {Comp ?? (
         <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-          Harita yükleniyor…
+          Harita yükleniyor...
         </div>
       )}
     </div>
