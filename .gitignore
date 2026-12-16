@@ -7,6 +7,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Node.js dependencies and frontend / SSR build output
 node_modules
 dist
 dist-ssr
@@ -14,23 +15,94 @@ dist-ssr
 .vinxi
 .tanstack/**
 .nitro
+
+# Local configuration and secrets (including environment-specific variants)
 *.local
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+secrets.json
+credentials.json
+application_default_credentials.json
+
+# Keep placeholder-only configuration templates available to Git
+!.env.example
+!.env.*.example
+!.dev.vars.example
+!.dev.vars.*.example
 
 # Wrangler / Cloudflare
 .wrangler/
-.dev.vars
+
+# Private keys and service accounts; do not blanket-ignore public PEM certificates
+*.key
+*.p12
+*.pfx
+*.private.pem
+private-key.pem
+private_key.pem
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+service-account*.json
+service_account*.json
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+!service-account*.example.json
+!service_account*.example.json
+!serviceAccountKey*.example.json
+!secrets.example.json
+!credentials.example.json
+
+# Local databases, SQLite sidecars and backup artifacts; keep SQL migrations
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.zip
+
+# Python virtual environments, caches and Jupyter checkpoints (historical backend)
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Model artifacts and datasets are intentional project assets:
+# do not ignore *.joblib, *.pkl, *.csv, *.xlsx or model/data directories.
+# Keep dependency lockfiles, SQL migrations and deployment configuration tracked.
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-.env
-.env.local
-.env.*.local
+# Temporary editor / processing files
+*.tmp
+*~
