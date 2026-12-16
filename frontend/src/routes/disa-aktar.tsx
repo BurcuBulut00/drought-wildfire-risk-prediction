@@ -1,12 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -57,9 +51,9 @@ function DisaAktar() {
     loadData();
   }, []);
 
-  const distinctProvinces = Array.from(
-    new Map(regions.map((r) => [r.province, r])).values()
-  ).map((r) => r.province);
+  const distinctProvinces = Array.from(new Map(regions.map((r) => [r.province, r])).values()).map(
+    (r) => r.province,
+  );
 
   const basinsForProvince = regions
     .filter((r) => r.province === selectedProvince)
@@ -155,17 +149,21 @@ function DisaAktar() {
       alert("Tarayıcınız pop-up pencereleri engelliyordur. Lütfen izin verin.");
       return;
     }
-    printWindow.document.write("<pre style='font-family: monospace; white-space: pre-wrap; word-wrap: break-word;'>");
-    printWindow.document.write(reportResponse.plain_text);
-    printWindow.document.write("</pre>");
-    printWindow.document.close();
+    const report = printWindow.document.createElement("pre");
+    report.style.fontFamily = "monospace";
+    report.style.whiteSpace = "pre-wrap";
+    report.style.wordWrap = "break-word";
+    report.textContent = reportResponse.plain_text;
+    printWindow.document.body.replaceChildren(report);
     printWindow.print();
   }
 
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight">Veri Dışa Aktarma ve Rapor Oluşturma</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Veri Dışa Aktarma ve Rapor Oluşturma
+        </h1>
         <p className="text-muted-foreground text-sm mt-1">
           Gerçek entegre kuraklık ve yangın risk raporu oluşturun ve çeşitli formatlarda indirin.
         </p>
@@ -175,7 +173,8 @@ function DisaAktar() {
         <CheckCircle className="h-4 w-4 text-green-600" />
         <AlertTitle className="text-green-900">B18 Aşaması Aktif</AlertTitle>
         <AlertDescription className="text-green-800">
-          Bu sayfa artık gerçek entegre risk akışına bağlıdır. Rapor ve dışa aktarma fonksiyonları aktiftir.
+          Bu sayfa artık gerçek entegre risk akışına bağlıdır. Rapor ve dışa aktarma fonksiyonları
+          aktiftir.
         </AlertDescription>
       </Alert>
 
@@ -293,7 +292,8 @@ function DisaAktar() {
             <CardHeader>
               <CardTitle className="text-base">{reportResponse.title}</CardTitle>
               <CardDescription>
-                {reportResponse.province} · {reportResponse.basin} · {reportResponse.year}/{reportResponse.month}
+                {reportResponse.province} · {reportResponse.basin} · {reportResponse.year}/
+                {reportResponse.month}
               </CardDescription>
               <div className="flex flex-wrap gap-2 mt-3">
                 <Badge variant="outline">Gerçek entegre akıştan üretildi</Badge>

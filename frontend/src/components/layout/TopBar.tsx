@@ -2,13 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "./ThemeToggle";
 import { SideBar } from "./SideBar";
 import { cn } from "@/lib/utils";
@@ -51,8 +45,7 @@ export function TopBar() {
           <div
             className="h-8 w-8 rounded-md flex items-center justify-center text-primary-foreground text-xs font-bold"
             style={{
-              background:
-                "linear-gradient(135deg, var(--risk-dusuk), var(--risk-yuksek))",
+              background: "linear-gradient(135deg, var(--risk-dusuk), var(--risk-yuksek))",
             }}
             aria-hidden
           >
@@ -63,12 +56,12 @@ export function TopBar() {
           </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-0.5 ml-4 flex-1 overflow-x-auto" aria-label="Birincil">
+        <nav
+          className="hidden xl:flex items-center gap-0.5 ml-4 flex-1 overflow-x-auto"
+          aria-label="Birincil"
+        >
           {NAV_ITEMS.map((item) => {
-            const active =
-              item.to === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.to);
+            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
             return (
               <Link
                 key={item.to}
@@ -91,10 +84,7 @@ export function TopBar() {
           <Badge variant="outline" className="hidden sm:inline-flex text-[10px] font-mono">
             Dil: TR
           </Badge>
-          <Badge
-            variant="secondary"
-            className="hidden md:inline-flex text-[10px] rounded-full"
-          >
+          <Badge variant="secondary" className="hidden md:inline-flex text-[10px] rounded-full">
             v0.1 — Tez Sürümü
           </Badge>
         </div>
@@ -106,8 +96,7 @@ export function TopBar() {
         aria-label="Birincil"
       >
         {NAV_ITEMS.map((item) => {
-          const active =
-            item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+          const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
           return (
             <Link
               key={item.to}

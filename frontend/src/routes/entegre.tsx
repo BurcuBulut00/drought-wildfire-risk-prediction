@@ -5,7 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProbabilityGauge } from "@/components/risk/ProbabilityGauge";
 import { useRegion } from "@/components/providers/RegionContext";
-import { predictCombined, generateReport, type CombinedPredictionResponse, type ReportGenerateResponse } from "@/lib/api";
+import {
+  predictCombined,
+  generateReport,
+  type CombinedPredictionResponse,
+  type ReportGenerateResponse,
+} from "@/lib/api";
 import {
   Radar,
   RadarChart,
@@ -166,7 +171,9 @@ function EntegreRisk() {
 
   async function runReportGeneration() {
     if (!combinedPrediction) {
-      setReportErrorMessage("Rapor oluşturmak için önce birleşik risk değerlendirmesi yapmalısınız.");
+      setReportErrorMessage(
+        "Rapor oluşturmak için önce birleşik risk değerlendirmesi yapmalısınız.",
+      );
       return;
     }
 
@@ -235,8 +242,14 @@ function EntegreRisk() {
       ["Baskın Sürücü", integrated.dominant_driver],
       ["Yöntem", integrated.method],
       ["Formül", integrated.formula],
-      ["Ayrı bir eğitilmiş entegre model mi?", integrated.is_trained_integrated_model ? "Evet" : "Hayır"],
-      ["Tahminin kalıcı olarak kaydedilip kaydedilmediği", integrated.prediction_persisted ? "Evet" : "Hayır"],
+      [
+        "Ayrı bir eğitilmiş entegre model mi?",
+        integrated.is_trained_integrated_model ? "Evet" : "Hayır",
+      ],
+      [
+        "Tahminin kalıcı olarak kaydedilip kaydedilmediği",
+        integrated.prediction_persisted ? "Evet" : "Hayır",
+      ],
       ["Yorumlama", integrated.interpretation],
     ];
 
@@ -263,10 +276,12 @@ function EntegreRisk() {
       alert("Tarayıcınız pop-up pencereleri engelliyordur. Lütfen izin verin.");
       return;
     }
-    printWindow.document.write("<pre style='font-family: monospace; white-space: pre-wrap; word-wrap: break-word;'>");
-    printWindow.document.write(reportResponse.plain_text);
-    printWindow.document.write("</pre>");
-    printWindow.document.close();
+    const report = printWindow.document.createElement("pre");
+    report.style.fontFamily = "monospace";
+    report.style.whiteSpace = "pre-wrap";
+    report.style.wordWrap = "break-word";
+    report.textContent = reportResponse.plain_text;
+    printWindow.document.body.replaceChildren(report);
     printWindow.print();
   }
 
@@ -377,19 +392,27 @@ function EntegreRisk() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground">Entegre Risk Skoru</p>
-                  <p className="text-2xl font-semibold">{combinedPrediction.integrated.integrated_risk_score.toFixed(2)}</p>
+                  <p className="text-2xl font-semibold">
+                    {combinedPrediction.integrated.integrated_risk_score.toFixed(2)}
+                  </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Kategori</p>
-                  <p className="font-semibold">{combinedPrediction.integrated.integrated_risk_category}</p>
+                  <p className="font-semibold">
+                    {combinedPrediction.integrated.integrated_risk_category}
+                  </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Baskın Sürücü</p>
                   <p className="font-semibold">{combinedPrediction.integrated.dominant_driver}</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground">Yöntem: Şeffaf kural tabanlı sentez — ayrı bir eğitilmiş entegre model değildir.</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">{combinedPrediction.integrated.interpretation}</p>
+              <p className="text-sm text-muted-foreground">
+                Yöntem: Şeffaf kural tabanlı sentez — ayrı bir eğitilmiş entegre model değildir.
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {combinedPrediction.integrated.interpretation}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -420,7 +443,8 @@ function EntegreRisk() {
             <CardHeader>
               <CardTitle className="text-base">{reportResponse.title}</CardTitle>
               <CardDescription>
-                {reportResponse.province} · {reportResponse.basin} · {reportResponse.year}/{reportResponse.month}
+                {reportResponse.province} · {reportResponse.basin} · {reportResponse.year}/
+                {reportResponse.month}
               </CardDescription>
               <div className="flex flex-wrap gap-2 mt-3">
                 <Badge variant="outline">Gerçek entegre akıştan üretildi</Badge>
@@ -469,7 +493,9 @@ function EntegreRisk() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Sürücü Karşılaştırması (Görsel)</CardTitle>
-          <CardDescription>Görsel karşılaştırma — kural tabanlı sentezden türetilmiştir.</CardDescription>
+          <CardDescription>
+            Görsel karşılaştırma — kural tabanlı sentezden türetilmiştir.
+          </CardDescription>
         </CardHeader>
         <CardContent style={{ height: 380 }}>
           <ResponsiveContainer width="100%" height="100%">
@@ -504,8 +530,12 @@ function EntegreRisk() {
         <Button onClick={runCombinedPrediction} disabled={isLoading}>
           {isLoading ? "Risk değerlendirmesi hesaplanıyor..." : "Birleşik Risk Değerlendirmesi"}
         </Button>
-        <Button variant="secondary" disabled>Kuraklık vs Yangın Sürücülerini Karşılaştır</Button>
-        <Button variant="secondary" disabled>Etkileşim Görünümü</Button>
+        <Button variant="secondary" disabled>
+          Kuraklık vs Yangın Sürücülerini Karşılaştır
+        </Button>
+        <Button variant="secondary" disabled>
+          Etkileşim Görünümü
+        </Button>
       </div>
 
       {errorMessage && (

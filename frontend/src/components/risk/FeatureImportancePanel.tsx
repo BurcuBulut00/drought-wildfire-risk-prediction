@@ -23,10 +23,7 @@ export function FeatureImportancePanel({
                 </span>
               </div>
               <div className="h-2 w-full rounded-sm bg-muted overflow-hidden">
-                <div
-                  className="h-full bg-primary transition-all"
-                  style={{ width: `${pct}%` }}
-                />
+                <div className="h-full bg-primary transition-all" style={{ width: `${pct}%` }} />
               </div>
             </li>
           );

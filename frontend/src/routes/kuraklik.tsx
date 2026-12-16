@@ -1,12 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -94,7 +88,8 @@ function KuraklikRiski() {
           Havza ve yıl seçerek yıllık kuraklık riski tahmini alın. Çözünürlük: havza · yıllık.
         </p>
         <p className="text-muted-foreground text-xs mt-2 italic">
-          Kuraklık sonuçları önceden üretilmiş model çıktılarıdır ve Supabase'den okunur. Bu ekranda yeniden model eğitimi veya inference yapılmaz.
+          Kuraklık sonuçları önceden üretilmiş model çıktılarıdır ve Supabase'den okunur. Bu ekranda
+          yeniden model eğitimi veya inference yapılmaz.
         </p>
       </header>
 
@@ -132,9 +127,7 @@ function KuraklikRiski() {
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="text-base">Tahmin Çıktısı</CardTitle>
-              <CardDescription>
-                Supabase'ten okunan gerçek depolanmış sonuç
-              </CardDescription>
+              <CardDescription>Supabase'ten okunan gerçek depolanmış sonuç</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <ProbabilityGauge
@@ -156,15 +149,21 @@ function KuraklikRiski() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Veri Kaynağı:</span>
-                    <code className="text-xs bg-muted px-2 py-1 rounded">{result.source_table}</code>
+                    <code className="text-xs bg-muted px-2 py-1 rounded">
+                      {result.source_table}
+                    </code>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Model bu ekranda çalıştırıldı:</span>
-                    <span className="font-medium">Hayır ({result.model_executed === false ? "✓" : "✗"})</span>
+                    <span className="font-medium">
+                      Hayır ({result.model_executed === false ? "✓" : "✗"})
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Sonuç kaydedildi:</span>
-                    <span className="font-medium">Hayır ({result.prediction_persisted === false ? "✓" : "✗"})</span>
+                    <span className="font-medium">
+                      Hayır ({result.prediction_persisted === false ? "✓" : "✗"})
+                    </span>
                   </div>
                 </div>
               </div>

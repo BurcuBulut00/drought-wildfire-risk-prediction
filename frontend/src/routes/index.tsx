@@ -1,12 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Droplets, Flame, Layers, AlertTriangle } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { MapPlaceholder } from "@/components/risk/MapPlaceholder";
@@ -37,12 +31,10 @@ function AnaSayfa() {
         </h1>
         <p className="text-muted-foreground leading-relaxed">
           Bu platform Türkiye genelinde iki ayrı modeli birleştirir:{" "}
-          <strong className="text-foreground">kuraklık riski</strong>{" "}
-          havza-yıllık çözünürlükte hidro-iklimsel göstergelerden, {" "}
-          <strong className="text-foreground">yangın riski</strong> ise il-aylık
-          çözünürlükte meteorolojik ve arazi değişkenlerinden tahmin edilir.
-          Çıktılar, karar vericilerin senaryo karşılaştırması ve önceliklendirme
-          yapmasını destekler.
+          <strong className="text-foreground">kuraklık riski</strong> havza-yıllık çözünürlükte
+          hidro-iklimsel göstergelerden, <strong className="text-foreground">yangın riski</strong>{" "}
+          ise il-aylık çözünürlükte meteorolojik ve arazi değişkenlerinden tahmin edilir. Çıktılar,
+          karar vericilerin senaryo karşılaştırması ve önceliklendirme yapmasını destekler.
         </p>
       </section>
 
@@ -56,8 +48,7 @@ function AnaSayfa() {
             <CardDescription>Havza · Yıllık</CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Yağış, sıcaklık anomalisi ve akış göstergelerinden kritik doluluk
-            riski tahmini.
+            Yağış, sıcaklık anomalisi ve akış göstergelerinden kritik doluluk riski tahmini.
           </CardContent>
         </Card>
         <Card>
@@ -69,8 +60,8 @@ function AnaSayfa() {
             <CardDescription>İl · Aylık</CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Sıcaklık, nem, rüzgâr, yağış, toprak nemi, topoğrafya, insan baskısı, 
-            orman/fuel göstergeleri ve kuraklık skoru ile il-ay düzeyinde yangın oluşum olasılığı.
+            Sıcaklık, nem, rüzgâr, yağış, toprak nemi, topoğrafya, insan baskısı, orman/fuel
+            göstergeleri ve kuraklık skoru ile il-ay düzeyinde yangın oluşum olasılığı.
           </CardContent>
         </Card>
         <Card>
@@ -82,8 +73,7 @@ function AnaSayfa() {
             <CardDescription>Çevresel Stres Yorumu</CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Kuraklık ve yangın çıktılarının ortak çevresel stres olarak
-            yorumlanması.
+            Kuraklık ve yangın çıktılarının ortak çevresel stres olarak yorumlanması.
           </CardContent>
         </Card>
       </div>
@@ -135,8 +125,8 @@ function AnaSayfa() {
         <AlertTriangle className="h-4 w-4" />
         <AlertTitle>Akademik Karar Destek Aracı</AlertTitle>
         <AlertDescription>
-          Bu platform akademik bir karar destek aracıdır. Çıktılar resmi acil
-          durum uyarısı yerine geçmez.
+          Bu platform akademik bir karar destek aracıdır. Çıktılar resmi acil durum uyarısı yerine
+          geçmez.
         </AlertDescription>
       </Alert>
 

@@ -1,11 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -26,25 +20,29 @@ function Aciklanabilirlik() {
     <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Model Açıklanabilirliği</h1>
-        <p className="text-muted-foreground text-sm mt-1">
-          Model sürücüleri ve karar yolları.
-        </p>
+        <p className="text-muted-foreground text-sm mt-1">Model sürücüleri ve karar yolları.</p>
       </header>
 
       <Alert variant="default" className="border-yellow-200 bg-yellow-50">
         <AlertTriangle className="h-4 w-4 text-yellow-600" />
         <AlertTitle className="text-yellow-900">Prototip Görsel</AlertTitle>
         <AlertDescription className="text-yellow-800">
-          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Gösterilen değerler örnek amaçlıdır.
-          Gerçek SHAP açıklamaları ve model güven aralıkları henüz uygulanmamıştır.
+          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Gösterilen değerler örnek
+          amaçlıdır. Gerçek SHAP açıklamaları ve model güven aralıkları henüz uygulanmamıştır.
         </AlertDescription>
       </Alert>
 
       <div className="flex flex-wrap gap-2">
         <Button disabled>Mevcut Tahmin İçin Önemli Değişkenler</Button>
-        <Button variant="secondary" disabled>SHAP Görünümü</Button>
-        <Button variant="secondary" disabled>Bölgeler Arası Karşılaştırma</Button>
-        <Button variant="secondary" disabled>Model Güveni</Button>
+        <Button variant="secondary" disabled>
+          SHAP Görünümü
+        </Button>
+        <Button variant="secondary" disabled>
+          Bölgeler Arası Karşılaştırma
+        </Button>
+        <Button variant="secondary" disabled>
+          Model Güveni
+        </Button>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">

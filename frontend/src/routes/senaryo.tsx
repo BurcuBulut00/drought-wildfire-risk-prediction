@@ -1,12 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -23,10 +17,7 @@ import { ProbabilityGauge } from "@/components/risk/ProbabilityGauge";
 import { RiskBadge } from "@/components/risk/RiskBadge";
 import { TextualSummary } from "@/components/risk/TextualSummary";
 import { useRegion } from "@/components/providers/RegionContext";
-import {
-  mockFirePrediction,
-  riskLevelFromProbability,
-} from "@/lib/mockData";
+import { mockFirePrediction, riskLevelFromProbability } from "@/lib/mockData";
 import { AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/senaryo")({
@@ -43,9 +34,7 @@ function Senaryo() {
 
   // Senaryo etkisi: sıcaklık artışı +, yağış düşüşü +, kuraklık stresi +
   const delta =
-    r.sicaklikAnomalisi * 0.04 +
-    (-r.yagisDegisimi / 100) * 0.25 +
-    (r.kurakStresi - 0.5) * 0.2;
+    r.sicaklikAnomalisi * 0.04 + (-r.yagisDegisimi / 100) * 0.25 + (r.kurakStresi - 0.5) * 0.2;
   const senaryoP = Math.max(0, Math.min(1, base.probability + delta));
   const senaryoLevel = riskLevelFromProbability(senaryoP);
 
@@ -62,8 +51,9 @@ function Senaryo() {
         <AlertTriangle className="h-4 w-4 text-yellow-600" />
         <AlertTitle className="text-yellow-900">Prototip Görsel</AlertTitle>
         <AlertDescription className="text-yellow-800">
-          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Senaryo testleri kavramsal amaçlıdır.
-          Parametreleri değiştirerek model tepkisinin eğilimini görmek için kullanılabilir; gerçek yeniden tahmin yapılmaz.
+          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Senaryo testleri kavramsal
+          amaçlıdır. Parametreleri değiştirerek model tepkisinin eğilimini görmek için
+          kullanılabilir; gerçek yeniden tahmin yapılmaz.
         </AlertDescription>
       </Alert>
 
@@ -120,18 +110,10 @@ function Senaryo() {
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => r.setSicaklikAnomalisi(2)}
-              >
+              <Button variant="secondary" size="sm" onClick={() => r.setSicaklikAnomalisi(2)}>
                 Sıcaklığı Artır (+2°C)
               </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => r.setYagisDegisimi(-30)}
-              >
+              <Button variant="secondary" size="sm" onClick={() => r.setYagisDegisimi(-30)}>
                 Yağışı Azalt (-30%)
               </Button>
               <Button
@@ -164,7 +146,9 @@ function Senaryo() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Senaryo Sonrası Tahmin</CardTitle>
-              <CardDescription>{r.il} · {r.ay}</CardDescription>
+              <CardDescription>
+                {r.il} · {r.ay}
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <ProbabilityGauge value={senaryoP} label="Yangın Olasılığı (Senaryo)" />
@@ -192,9 +176,7 @@ function Senaryo() {
                     <TableCell className="text-right tabular-nums">
                       {base.probability.toFixed(2)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {senaryoP.toFixed(2)}
-                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{senaryoP.toFixed(2)}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {(senaryoP - base.probability >= 0 ? "+" : "") +
                         (senaryoP - base.probability).toFixed(2)}
@@ -223,11 +205,10 @@ function Senaryo() {
               <TextualSummary>
                 Seçilen senaryo altında {r.il} için yangın olasılığı{" "}
                 {Math.abs(senaryoP - base.probability).toFixed(2)} puan{" "}
-                {senaryoP > base.probability ? "yükselmiştir" : "düşmüştür"}.
-                Sıcaklık anomalisi {r.sicaklikAnomalisi > 0 ? "+" : ""}
-                {r.sicaklikAnomalisi.toFixed(1)} °C, yağış değişimi %
-                {r.yagisDegisimi}, kuraklık stresi {r.kurakStresi.toFixed(2)}{" "}
-                seviyesindedir. Bu çıktı il-aylık çözünürlüktedir.
+                {senaryoP > base.probability ? "yükselmiştir" : "düşmüştür"}. Sıcaklık anomalisi{" "}
+                {r.sicaklikAnomalisi > 0 ? "+" : ""}
+                {r.sicaklikAnomalisi.toFixed(1)} °C, yağış değişimi %{r.yagisDegisimi}, kuraklık
+                stresi {r.kurakStresi.toFixed(2)} seviyesindedir. Bu çıktı il-aylık çözünürlüktedir.
               </TextualSummary>
             </CardContent>
           </Card>

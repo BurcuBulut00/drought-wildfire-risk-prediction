@@ -1,12 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -72,15 +66,17 @@ function Gecmis() {
         <AlertTriangle className="h-4 w-4 text-yellow-600" />
         <AlertTitle className="text-yellow-900">Prototip Görsel</AlertTitle>
         <AlertDescription className="text-yellow-800">
-          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Gösterilen veriler örnek amaçlıdır.
-          Tarihsel gözlem verileri, gerçek ölçüm sonuçlarını temsil etmez.
+          Bu bölüm henüz gerçek backend/model akışına bağlı değildir. Gösterilen veriler örnek
+          amaçlıdır. Tarihsel gözlem verileri, gerçek ölçüm sonuçlarını temsil etmez.
         </AlertDescription>
       </Alert>
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
         <TabsList>
           {ILLER_TAB.map((i) => (
-            <TabsTrigger key={i} value={i}>{i}</TabsTrigger>
+            <TabsTrigger key={i} value={i}>
+              {i}
+            </TabsTrigger>
           ))}
         </TabsList>
         {ILLER_TAB.map((i) => (
