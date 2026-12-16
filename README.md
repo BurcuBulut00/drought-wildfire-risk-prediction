@@ -21,9 +21,11 @@ The application retrieves **annual drought scores** from Supabase and runs a **l
 
 The figures below come from our June 2026 thesis, *A Machine Learning-Based Decision Support System for Integrated Drought and Wildfire Risk Prediction in the Aegean and Mediterranean Regions of Türkiye*.
 
-The repository includes the web application, the saved wildfire inference pipeline, selected training and evaluation experiments, and two processed training datasets under [ml_training/](ml_training/).
+The repository includes the web application, the saved wildfire inference pipeline and selected training and evaluation experiments under [ml_training/](ml_training/).
 
-The reported metrics are thesis results, not a fresh benchmark of every script in this repository. Some historical experiments are retained or reconstructed from their documented configurations. The original training script for the final wildfire comparison and the original drought random forest training script are not included. Therefore, exact reproduction of all thesis results is not claimed.
+The datasets used in the thesis are not distributed with this repository because they were constructed from third-party data sources whose redistribution conditions must be respected.
+
+The reported metrics are thesis results, not a fresh benchmark of every script in this repository. Some historical experiments are retained or reconstructed from their documented configurations. The original training script for the final wildfire comparison and the original drought random forest training script are not included. The original processed training datasets are also not distributed. Therefore, a fresh checkout does not support end-to-end reproduction of the reported thesis results without separately obtaining and preparing the required data.
 
 ### Drought risk by basin and year
 
@@ -125,16 +127,18 @@ The application uses the saved pipeline for inference. Its metadata does not est
 
 The offline research experiments are separate from the web application.
 
-They read the processed Excel datasets, train models and report evaluation metrics in the terminal. They do not retrain the deployed model, populate Supabase or export a replacement inference artifact.
+When the required processed Excel datasets are supplied locally, the scripts train models and report evaluation metrics in the terminal. They do not retrain the deployed model, populate Supabase or export a replacement inference artifact.
 
-### Training datasets
+### Training data availability
 
-Both processed datasets cover 2013–2021. The counts below describe the files included in the repository before experiment-specific filtering.
+The original and processed datasets used for model training are intentionally excluded from the repository. They consolidate data from third-party sources, and we have not established the permissions needed to redistribute the resulting workbooks publicly.
+
+The table below describes the research datasets used in the thesis (2013–2021), not files supplied in this repository. Counts are before experiment-specific filtering.
 
 | Dataset | Unit | Rows | Columns | Target |
 | --- | --- | ---: | ---: | --- |
-| [Drought dataset](ml_training/datasets/drought_dataset/final_dataset_english_columns.xlsx) | Basin-year (11 basins) | 99 | 60 | `F12_Critical_Fill_Risk_1_0` |
-| [Wildfire dataset](ml_training/datasets/wildfire_dataset/ORMAN_YANGINI_FINAL_MERGED_2013_2021.xlsx) | Province-month (12 provinces) | 1,296 | 60 | `Fire_Occurrence_1_0` |
+| Drought dataset | Basin-year (11 basins) | 99 | 60 | `F12_Critical_Fill_Risk_1_0` |
+| Wildfire dataset | Province-month (12 provinces) | 1,296 | 60 | `Fire_Occurrence_1_0` |
 
 The drought dataset contains 50 positive and 49 negative labels.
 
@@ -162,7 +166,9 @@ The main data sources and feature groups include:
 - Topographic features
 - Derived hydro-climatic indicators
 
-The included workbooks are processed research datasets rather than original source archives. Individual source licenses, attribution requirements and redistribution conditions must be respected. Exact source versions, retrieval details and redistribution rights have not been fully documented in this repository.
+The research workbooks were constructed by processing and merging these source layers. To reproduce the experiments, users must obtain the underlying data through the original providers and prepare compatible datasets in accordance with the applicable terms.
+
+Exact source versions, retrieval details and redistribution rights have not been fully documented in this repository.
 
 ### Drought model experiments
 
@@ -229,11 +235,18 @@ The comparison uses stratified five-fold cross-validation.
 
 The function expects the drought DataFrame, an aligned array of drought probabilities and a wildfire DataFrame as inputs.
 
-The merged wildfire dataset is already included, so running this preprocessing function is not required before executing the included training examples.
+The merged wildfire dataset is not supplied. This function can help integrate drought scores when the necessary data and aligned probabilities have been obtained and prepared separately.
 
 ### Run model training
 
-From the repository root, create a separate Python environment for model training:
+**Data prerequisite:** The training scripts cannot run from a fresh checkout alone. If you have authorized access to compatible processed datasets, place them in the following local paths expected by the scripts:
+
+- `ml_training/datasets/drought_dataset/final_dataset_english_columns.xlsx`
+- `ml_training/datasets/wildfire_dataset/ORMAN_YANGINI_FINAL_MERGED_2013_2021.xlsx`
+
+These paths refer to local, untracked files. The `datasets/` directory is not part of the public repository. Do not commit these workbooks.
+
+Once the datasets have been obtained and prepared, create a separate Python environment from the repository root:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -333,7 +346,9 @@ If you change the frontend or backend ports, update `FRONTEND_ORIGIN` in `backen
 
 Full predictions require a populated Supabase project.
 
-The repository does not include database migrations or a complete seed dataset for the operational database. The offline training workbooks and small local CSV files do not populate or replace the required Supabase tables.
+The repository does not include database migrations or a complete seed dataset for the operational database. The small local CSV files do not populate or replace the required Supabase tables.
+
+The private offline training workbooks are not required to start the application or use its saved inference artifact; the data-backed views still require suitable Supabase data and credentials.
 
 | Table | Required data |
 | --- | --- |
@@ -462,12 +477,6 @@ drought-wildfire-risk-prediction/
 │   └── package.json
 │
 ├── ml_training/
-│   ├── datasets/
-│   │   ├── drought_dataset/
-│   │   │   └── final_dataset_english_columns.xlsx
-│   │   └── wildfire_dataset/
-│   │       └── ORMAN_YANGINI_FINAL_MERGED_2013_2021.xlsx
-│   │
 │   ├── drought/
 │   │   ├── logistic_regression/
 │   │   │   ├── with_year_and_f13.py
